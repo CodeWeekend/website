@@ -1,6 +1,5 @@
 {{ define "main" }}
 {{- $p := .Params -}}
-{{- $mail := printf "mailto:%s?subject=%s" $p.donate_email ("Donation to CodeWeekend" | urlquery) -}}
 {{- $mailMonthly := printf "mailto:%s?subject=%s" $p.donate_email ("Monthly gift to CodeWeekend" | urlquery) -}}
 <header class="gi-hero">
   <div class="gi-hero__inner">
@@ -12,7 +11,7 @@
       <p class="lead">{{ .lead }}</p>
       {{ end }}
       <div class="gi-hero__ctas">
-        <a class="btn btn--primary gi-btn" href="{{ $mail }}">Donate</a>
+        <a class="btn btn--primary gi-btn" href="{{ $p.campaign_url }}">Donate on GoFundMe</a>
         <a class="btn btn--secondary" href="#gifts">See what your gift covers</a>
       </div>
       <div class="hero__trust">
@@ -143,7 +142,7 @@
         <li><h3>{{ .title }}</h3><p>{{ .text | markdownify }}</p></li>
         {{ end }}
       </ol>
-      <a class="btn gi-btn" href="{{ $mail }}">Start your gift</a>
+      <a class="btn gi-btn" href="{{ $p.campaign_url }}">Donate on GoFundMe</a>
     </div>
     {{ end }}
     {{ with $p.trust }}
@@ -182,7 +181,7 @@
     <h2>{{ .title | safeHTML }}</h2>
     <p class="lead">{{ .text }}</p>
     <div class="gi-closing__ctas">
-      <a class="btn gi-btn" href="{{ $mail }}">Donate</a>
+      <a class="btn gi-btn" href="{{ $p.campaign_url }}">Donate on GoFundMe</a>
       <a class="btn gi-btn--outline" href="{{ "/get-involved/partner/" | relURL }}">Partner as an organization</a>
     </div>
     <p class="gi-closing__more">Other ways to help: <a href="{{ "/get-involved/mentor/" | relURL }}">mentor a student</a> · <a href="{{ "/get-involved/hire/" | relURL }}">hire a graduate</a></p>

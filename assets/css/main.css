@@ -3654,8 +3654,8 @@ article.prose .news-band .news-demo__note { margin: 28px 0 0; }
   background: linear-gradient(120deg, var(--sun-500), #EE8A5E);
   box-shadow: 0 30px 60px -40px rgba(231, 111, 81, 0.9);
 }
-.gi-monthly h3 { margin-bottom: 6px; font-size: 26px; color: white; }
-.gi-monthly p { max-width: 64ch; font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, 0.94); }
+.gi-monthly h3 { margin-bottom: 6px; font-size: 26px; color: var(--slate-900); }
+.gi-monthly p { max-width: 64ch; font-size: 16px; line-height: 1.6; color: var(--slate-900); }
 
 .gi-practical {
   display: grid;
@@ -3664,8 +3664,8 @@ article.prose .news-band .news-demo__note { margin: 28px 0 0; }
   align-items: start;
 }
 .gi-practical h2 { margin-bottom: 28px; font-size: clamp(30px, 3vw, 40px); }
-.gi-practical a { color: var(--sky-800); border-bottom: 1px solid var(--sky-300); }
-.gi-practical a:hover { border-bottom-color: var(--sky-700); }
+.gi-practical a:not(.btn) { color: var(--sky-800); border-bottom: 1px solid var(--sky-300); }
+.gi-practical a:not(.btn):hover { border-bottom-color: var(--sky-700); }
 .gi-how { padding-top: 37px; }
 .gi-how ol { list-style: none; counter-reset: step; }
 .gi-how .btn { margin: 8px 0 0 60px; }

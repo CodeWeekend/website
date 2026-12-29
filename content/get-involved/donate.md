@@ -6,11 +6,12 @@ layout: donate
 og_image: "/images/news/bootcamp-2026-fund.jpg"
 
 donate_email: "donate@codeweekend.net"
+campaign_url: "https://www.gofundme.com/f/coding-bootcamp-for-Afghans"
 
 hero:
-  eyebrow: "Donate · Support the next cohort"
+  eyebrow: "Donate · 2027 Web & AI Bootcamp"
   title: "She’s ready to learn. <em>Help remove what stands in the way.</em>"
-  lead: "CodeWeekend runs free, live coding bootcamps for Afghan learners, with a focus on women and girls. Your gift pays for the practical things that decide whether a student can take part: a seat, a laptop, and an internet connection that holds through a live class."
+  lead: "In 2026, 476 women and girls in Afghanistan applied for 50 places in our free coding bootcamp. Help fund our 2027 class with a gift toward live teaching, laptops and internet access."
   quote: "Every girl deserves the right to learn and dream."
   tag_value: "100+"
   tag_label: "sessions, events, and trainings since 2014"
@@ -76,12 +77,12 @@ story:
 
 gifts:
   eyebrow: "What your gift does"
-  title: "Every amount covers <em>something specific.</em>"
-  lead: "Donations fund the unglamorous parts of the program — the things that turn an admitted applicant into a graduate."
+  title: "What your gift <em>can help fund.</em>"
+  lead: "These examples show how donations can support students. Actual costs vary. Our GoFundMe campaign is in Canadian dollars."
   items:
     - amount: "$25"
       icon: "wifi"
-      text: "One month of internet access for one student"
+      text: "Help a student pay for internet access to join live classes"
     - amount: "$100"
       icon: "plug"
       text: "A laptop power adapter, hardware support, or a week of mentor stipends"
@@ -90,7 +91,7 @@ gifts:
       text: "A laptop, refurbished or new, for a student who needs one"
     - amount: "$2,500"
       icon: "cap"
-      text: "A full seat: 6 months of internet ($25 × 6 = $150), a laptop ($500), and the live teaching through Demo Day"
+      text: "Help cover a student’s laptop, internet access and live instruction through Demo Day"
       featured: true
       badge: "Start to finish"
     - amount: "$10,000"
@@ -100,14 +101,14 @@ gifts:
   monthly_text: "Even $10 a month makes a difference. Recurring gifts let us commit to the next cohort before it starts — the difference between running on hope and running on a budget."
 
 how:
-  title: "How to give"
+  title: "Ways to give"
   steps:
-    - title: "Email us"
-      text: "Write to [donate@codeweekend.net](mailto:donate@codeweekend.net?subject=Donation%20to%20CodeWeekend) with the amount you have in mind and whether it’s a one-time or monthly gift."
-    - title: "We arrange the details"
-      text: "We’ll reply personally to set up your donation."
-    - title: "Direct your gift, if you like"
-      text: "You can designate a gift to the general fund, a specific cohort, instructor compensation, or a particular cost like internet or laptops. For larger gifts or foundation grants, see [ways to partner](/get-involved/partner/)."
+    - title: "Give online"
+      text: "Our founder, Jamshid Hashimi, organizes the GoFundMe for our 2027 bootcamp. The total shown includes donations since 2021."
+    - title: "Give monthly or choose what to fund"
+      text: "Email [donate@codeweekend.net](mailto:donate@codeweekend.net?subject=Donation%20to%20CodeWeekend) to arrange a recurring gift or support a specific need, such as laptops."
+    - title: "Sponsor a cohort"
+      text: "For larger gifts, sponsorships or foundation grants, explore [ways to partner](/get-involved/partner/)."
 
 trust:
   title: "Where we stand, honestly"
