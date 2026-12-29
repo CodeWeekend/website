@@ -59,7 +59,7 @@
       <p class="lead">{{ .lead }}</p>
     </div>
     <ul class="gi-paths">
-      {{ range .items }}
+      {{ range $item := .items }}
       <li class="gi-path gi-path--{{ .key }}">
         <a href="{{ .url | relURL }}">
           <div class="gi-path__body">
@@ -77,7 +77,7 @@
             <span class="gi-path__cta">{{ .cta }}</span>
           </div>
           {{ with .image }}
-          <div class="gi-path__photo"><img src="{{ . | relURL }}" alt="" width="780" height="538" loading="lazy" decoding="async"></div>
+          <div class="gi-path__photo"><img src="{{ . | relURL }}" alt="{{ $item.image_alt }}" width="780" height="538" loading="lazy" decoding="async"></div>
           {{ end }}
           {{ with .posters }}
           <div class="gi-path__posters" aria-hidden="true">

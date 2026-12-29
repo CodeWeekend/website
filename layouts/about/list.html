@@ -1,0 +1,354 @@
+{{ define "main" }}
+{{- $p := .Params -}}
+{{- $founding := index $p.history.items 0 -}}
+<div class="demo-day about-page ab7">
+
+  {{/* ================= 01 · Hero ================= */}}
+  <section class="ab7-hero" id="top" aria-labelledby="about-title">
+    <div class="ab7-wrap">
+      <div class="crumb ab7-crumb"><a href="{{ "/" | relURL }}">Home</a> &middot; About</div>
+      <div class="ab7-hero__grid">
+        <div class="ab7-hero__copy">
+          <p class="ab7-eyebrow ab7-eyebrow--light"><span>01</span>About CodeWeekend</p>
+          <h1 id="about-title" class="ab7-hero__title">{{ $p.hero_title | safeHTML }}</h1>
+          <p class="ab7-hero__lead">{{ .Description }}</p>
+          <div class="ab7-hero__actions">
+            <a class="ab7-btn ab7-btn--light" href="#story">Read our story</a>
+            <a class="ab7-btn ab7-btn--outline" href="{{ "/about/team/" | relURL }}">Meet the team</a>
+          </div>
+        </div>
+        <figure class="ab7-hero__fig">
+          <img src="{{ $founding.photo | relURL }}" alt="{{ $founding.photo_alt }}" width="1600" height="1066" loading="eager" decoding="async">
+          <figcaption>{{ $founding.photo_alt }}.</figcaption>
+        </figure>
+      </div>
+
+      {{ with $p.highlights }}
+      <dl class="ab7-keyfacts" aria-label="CodeWeekend at a glance">
+        {{ range . }}<div><dt>{{ .word }}</dt><dd>{{ .label }}</dd></div>{{ end }}
+      </dl>
+      {{ end }}
+
+      <nav class="ab7-contents" aria-label="On this page">
+        <span class="ab7-contents__label">On this page</span>
+        <ol>
+          <li><a href="#mission"><span>02</span>What we do</a></li>
+          <li><a href="#who"><span>03</span>Who we serve</a></li>
+          <li><a href="#story"><span>04</span>Our journey</a></li>
+          <li><a href="#approach"><span>05</span>How we teach</a></li>
+          <li><a href="#voices"><span>06</span>In their words</a></li>
+          <li><a href="#people"><span>07</span>Our people</a></li>
+          <li><a href="#partners"><span>08</span>Partners</a></li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  {{/* ================= 02 · What we do ================= */}}
+  {{ with $p.what }}
+  <section class="ab7-section ab7-mission" id="mission" aria-labelledby="ab-what-title">
+    <div class="ab7-wrap">
+      <div class="ab7-split">
+        <p class="ab7-eyebrow" id="ab-what-title"><span>02</span>{{ .kicker }}</p>
+        <div>
+          <blockquote class="ab7-mission__statement"><p>{{ .statement }}</p></blockquote>
+          <p class="ab7-mission__goal">{{ .text }}</p>
+        </div>
+      </div>
+      <ol class="ab7-pillars" aria-label="How we work">
+        {{ range $i, $pl := .pillars }}
+        <li>
+          <span class="ab7-pillars__num">{{ printf "%02d" (add $i 1) }}</span>
+          <h3>{{ $pl.title }}</h3>
+          <p>{{ $pl.text }}</p>
+        </li>
+        {{ end }}
+      </ol>
+    </div>
+  </section>
+  {{ end }}
+
+  {{/* ================= 03 · Who we serve ================= */}}
+  {{ with $p.who }}
+  <section class="ab7-section ab7-who" id="who" aria-labelledby="ab-who-title">
+    <div class="ab7-wrap ab7-who__grid">
+      <div class="ab7-who__side">
+        {{ if .photos }}
+        <figure class="ab7-fig ab7-who__trio">
+          <div class="ab7-who__trio-grid">
+            {{ range .photos }}<a href="{{ .link | relURL }}"><img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy" decoding="async"></a>{{ end }}
+          </div>
+          <figcaption>{{ .photos_caption }}</figcaption>
+        </figure>
+        {{ else }}
+        <figure class="ab7-fig ab7-who__fig">
+          <img src="{{ .photo | relURL }}" alt="{{ .photo_alt }}" width="780" height="538" loading="lazy" decoding="async">
+          <figcaption>{{ .photo_alt }}.</figcaption>
+        </figure>
+        {{ end }}
+        <div class="ab7-who__learners">
+          <p class="ab7-who__label">The learners we serve</p>
+          <ul class="ab7-who__list" aria-label="The learners we serve">
+            {{ range $i, $a := .audiences }}<li><span>{{ printf "%02d" (add $i 1) }}</span>{{ $a }}</li>{{ end }}
+          </ul>
+        </div>
+      </div>
+      <div class="ab7-who__copy">
+        <p class="ab7-eyebrow"><span>03</span>{{ .kicker }}</p>
+        <h2 id="ab-who-title">{{ .title | safeHTML }}</h2>
+        <div class="ab7-prose">{{ range .paragraphs }}<p>{{ . | markdownify }}</p>{{ end }}</div>
+        <a class="ab7-link" href="{{ .link | relURL }}">{{ .link_text }} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
+  {{/* ---------- Journey: an editorial chronicle ---------- */}}
+  {{ with $p.history }}
+  {{- $roman := slice "I" "II" "III" "IV" "V" "VI" "VII" "VIII" "IX" "X" -}}
+  {{- $first := 2014 -}}{{- $last := 2026 -}}{{- $span := sub $last $first -}}
+  {{- $years := slice -}}{{ range .items }}{{ $years = $years | append (int .year) }}{{ end -}}
+  <section class="ab4-journey" id="story" aria-labelledby="ab-journey-title">
+    <div class="ab7-wrap">
+      <header class="ab4-journey__head">
+        <div>
+          <p class="ab7-eyebrow"><span>04</span>{{ .kicker }}</p>
+          <h2 id="ab-journey-title">{{ .title | safeHTML }}</h2>
+        </div>
+        {{ with .lead }}<p class="ab4-journey__lead">{{ . }}</p>{{ end }}
+      </header>
+
+      <nav class="ab4-scale" aria-label="Jump to a year">
+        <div class="ab4-scale__axis" aria-hidden="true">
+          {{ range $y := seq $first $last }}
+          <span class="ab4-scale__tick{{ if in $years $y }} is-chapter{{ end }}" style="--x: {{ div (mul (sub $y $first) 100.0) $span }}%"></span>
+          {{ end }}
+        </div>
+        <ol class="ab4-scale__years">
+          {{ range $i, $it := .items }}
+          <li style="--x: {{ div (mul (sub (int $it.year) $first) 100.0) $span }}%"><a href="#chapter-{{ $it.year }}"><span class="ab4-scale__num">{{ index $roman $i }}</span><strong>{{ $it.year }}</strong></a></li>
+          {{ end }}
+        </ol>
+      </nav>
+
+      <ol class="ab4-chapters">
+        {{ $fig := 0 }}
+        {{ range $i, $it := .items }}
+        {{ if $it.photo }}{{ $fig = add $fig 1 }}{{ end }}
+        <li class="ab4-chapter{{ if not $it.photo }}{{ if $it.figures }} is-figure{{ else }} is-brief{{ end }}{{ end }}" id="chapter-{{ $it.year }}">
+          <div class="ab4-chapter__margin">
+            <span class="ab4-chapter__label">Chapter {{ index $roman $i }}</span>
+            <span class="ab4-chapter__year">{{ $it.year }}</span>
+            <span class="ab4-chapter__place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>{{ $it.place }}</span>
+          </div>
+          <div class="ab4-chapter__body">
+            <h3>{{ $it.title }}</h3>
+            <p>{{ $it.text | markdownify }}</p>
+            {{ with and $it.photo $it.figures }}
+            <dl class="ab4-figures">
+              {{ range . }}<div><dt>{{ .value }}</dt><dd>{{ .label }}</dd></div>{{ end }}
+            </dl>
+            {{ end }}
+            {{ with $it.link }}<a class="ab4-chapter__link" href="{{ . | relURL }}">{{ $it.link_text }} <span aria-hidden="true">→</span></a>{{ end }}
+          </div>
+          {{ if $it.photo }}
+          <figure class="ab4-chapter__fig">
+            <div class="ab4-chapter__img"><img src="{{ $it.photo | relURL }}" alt="{{ $it.photo_alt }}" loading="lazy" decoding="async"></div>
+            <figcaption><span>Fig. {{ $fig }}</span>{{ $it.photo_alt }}</figcaption>
+          </figure>
+          {{ else if $it.figures }}
+          <div class="ab4-chapter__note">
+            <span class="ab4-chapter__note-label">{{ $it.year }} · in numbers</span>
+            <dl>
+              {{ range $it.figures }}<div><dt>{{ .value }}</dt><dd>{{ .label }}</dd></div>{{ end }}
+            </dl>
+          </div>
+          {{ end }}
+        </li>
+        {{ end }}
+      </ol>
+
+      {{ with .sources }}
+      <footer class="ab4-sources">
+        <span class="ab4-sources__label">Further reading</span>
+        <ul>{{ range . }}<li><a href="{{ .link | relURL }}">{{ .text }}</a></li>{{ end }}</ul>
+      </footer>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  {{/* ================= 05 · How we teach ================= */}}
+  {{ with $p.different }}
+  <section class="ab7-section ab7-approach" id="approach" aria-labelledby="ab-diff-title">
+    <div class="ab7-wrap ab7-approach__grid">
+      <header class="ab7-approach__head">
+        <p class="ab7-eyebrow"><span>05</span>{{ .kicker }}</p>
+        <h2 id="ab-diff-title">{{ .title | safeHTML }}</h2>
+      </header>
+      <ol class="ab7-principles">
+        {{ range $i, $it := .items }}
+        <li>
+          <span class="ab7-principles__num">{{ printf "%02d" (add $i 1) }}</span>
+          <div>
+            <h3>{{ $it.title }}</h3>
+            <p>{{ $it.text }}</p>
+          </div>
+        </li>
+        {{ end }}
+      </ol>
+      {{ with .evidence }}
+      <div class="ab7-evidence">
+        <div class="ab7-evidence__head">
+          <h3>{{ .title }}</h3>
+          <p>{{ .note }}</p>
+        </div>
+        <div class="ab7-evidence__grid">
+          {{ range $i, $e := .items }}
+          <figure class="ab7-fig ab7-evidence__fig">
+            <div class="ab7-evidence__img"><img src="{{ $e.src | relURL }}" alt="{{ $e.alt }}" loading="lazy" decoding="async"></div>
+            <figcaption><span>Fig. {{ add $i 1 }}</span>{{ $e.caption }}</figcaption>
+          </figure>
+          {{ end }}
+        </div>
+        <a class="ab7-link" href="{{ .link | relURL }}">{{ .link_text }} <span aria-hidden="true">→</span></a>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  {{/* ================= 06 · In their words ================= */}}
+  {{ with $p.voices }}
+  <section class="ab7-voices" id="voices" aria-labelledby="ab-voices-title">
+    <div class="ab7-wrap">
+      <div class="ab7-split ab7-split--light">
+        <p class="ab7-eyebrow ab7-eyebrow--light" id="ab-voices-title"><span>06</span>{{ .kicker }}</p>
+        <div class="ab7-voices__stage" data-carousel>
+          {{ range $i, $q := site.Data.testimonials }}
+          <figure class="ab-voice ab7-quote{{ if eq $i 0 }} is-active{{ end }}" data-slide>
+            <blockquote><p>“{{ $q.quote }}”</p></blockquote>
+            <figcaption><strong>{{ $q.name }}</strong>{{ with $q.location }}<span>{{ . }}</span>{{ end }}</figcaption>
+          </figure>
+          {{ end }}
+          <div class="ab7-voices__nav" role="group" aria-label="Choose a quote">
+            {{ range $i, $q := site.Data.testimonials }}<button type="button" data-dot="{{ $i }}" aria-label="Quote {{ add $i 1 }}: {{ $q.name }}"{{ if eq $i 0 }} class="is-active" aria-pressed="true"{{ else }} aria-pressed="false"{{ end }}><span>{{ printf "%02d" (add $i 1) }}</span>{{ $q.name }}</button>{{ end }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
+  {{/* ================= 07 · Our people: alumni + team ================= */}}
+  <section class="ab7-section ab7-people" id="people" aria-labelledby="ab-team-title">
+    <div class="ab7-wrap">
+      {{ with $p.team }}
+      <div class="ab7-split">
+        <p class="ab7-eyebrow"><span>07</span>{{ .kicker }}</p>
+        <div class="ab7-people__intro">
+          <h2 id="ab-team-title">{{ .title | safeHTML }}</h2>
+          <p>{{ .text }}</p>
+        </div>
+      </div>
+      <ul class="ab7-faculty" aria-label="Current team">
+        {{ range $i, $m := site.Data.team }}{{ $w := split $m.name " " }}{{ $img := $m.photo_portrait | default $m.photo }}
+        <li>
+          <figure>
+            <span class="ab7-faculty__photo">{{ with $img }}<img src="{{ . | relURL }}" alt="{{ $m.name }}" loading="lazy" decoding="async">{{ else }}<b aria-hidden="true">{{ substr (index $w 0) 0 1 }}{{ substr (index $w (sub (len $w) 1)) 0 1 }}</b>{{ end }}</span>
+            <figcaption><strong>{{ $m.name }}</strong><em>{{ $m.role }}</em></figcaption>
+          </figure>
+        </li>
+        {{ end }}
+      </ul>
+      <a class="ab7-link" href="{{ .link | relURL }}">{{ .link_text }} <span aria-hidden="true">→</span></a>
+      {{ end }}
+
+      {{ with $p.alumni_strip }}
+      {{- $faces := slice -}}
+      {{- $grads := slice -}}{{ range site.Data.demo_day_students }}{{ if not (strings.Contains (.image | default "placeholder") "placeholder") }}{{ $thumb := printf "/images/students-photo/thumbs/%s.jpg" (path.BaseName .image) }}{{ $grads = $grads | append (cond (fileExists (printf "static%s" $thumb)) $thumb .image) }}{{ end }}{{ end -}}
+      {{- $older := slice -}}{{ range site.Data.alumni }}{{ if not (strings.Contains .image "placeholder") }}{{ $older = $older | append .image }}{{ end }}{{ end -}}
+      {{- range $i, $g := first 8 $grads }}{{ $faces = $faces | append $g }}{{ with index $older $i }}{{ $faces = $faces | append . }}{{ end }}{{ end -}}
+      <div class="ab7-alumni">
+        <ul class="ab7-alumni__faces" aria-hidden="true">
+          {{ range first 14 $faces }}<li><img src="{{ replace (. | relURL) " " "%20" }}" alt="" width="72" height="72" loading="lazy" decoding="async"></li>{{ end }}
+        </ul>
+        <div class="ab7-alumni__copy">
+          <p>{{ .text }}</p>
+          <a class="ab7-link" href="{{ .link | relURL }}">{{ .link_text }} <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+
+  {{/* ================= 08 · Partners ================= */}}
+  {{ with $p.partners }}
+  <section class="ab7-section ab7-partners" id="partners" aria-labelledby="ab-partners-title">
+    <div class="ab7-wrap">
+      <div class="ab7-split">
+        <p class="ab7-eyebrow"><span>08</span>{{ .kicker }}</p>
+        <div>
+          <h2 id="ab-partners-title">{{ .title | safeHTML }}</h2>
+          <div class="ab7-prose ab7-partners__intro"><p>{{ .intro | markdownify }}</p></div>
+        </div>
+      </div>
+      {{- $current := slice -}}{{- $earlier := slice -}}
+      {{- range .items }}{{ if or (in .years "present") (in .years "2026") (in .years "2025") }}{{ $current = $current | append . }}{{ else }}{{ $earlier = $earlier | append . }}{{ end }}{{ end -}}
+      {{- $all := $current -}}{{- range $earlier }}{{ $all = $all | append . }}{{ end -}}
+      <div class="ab7-ack">
+        <ul class="ab7-wall" aria-label="Partner organizations">
+          {{ range $all }}
+          {{- $isNow := or (in .years "present") (in .years "2026") (in .years "2025") -}}
+          <li>
+            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+              <span class="ab7-wall__logo">{{ if .logo }}<img class="{{ if in .logo "scrimba" }}is-mark{{ end }}" src="{{ .logo }}" alt="{{ .name }}" loading="lazy" decoding="async">{{ else }}<span class="ab7-wall__word">{{ .name }}</span>{{ end }}</span>
+              <span class="ab7-wall__meta"><span class="ab7-wall__dot{{ if $isNow }} is-now{{ end }}" aria-hidden="true"></span><span class="ab7-wall__status">{{ if $isNow }}Current{{ else }}Earlier{{ end }} · </span>{{ .years }}</span>
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+          {{ end }}
+        </ul>
+
+        <table class="ab7-ledger">
+          <caption class="visually-hidden">What each partner has contributed</caption>
+          <thead>
+            <tr><th scope="col">Partner</th><th scope="col">Contribution</th><th scope="col">Years</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            {{ range $all }}
+            {{- $isNow := or (in .years "present") (in .years "2026") (in .years "2025") -}}
+            <tr>
+              <th scope="row">
+                <span class="ab7-ledger__name">{{ .name }}</span>
+                <span class="ab7-ledger__role">{{ .role }}</span>
+              </th>
+              <td class="ab7-ledger__detail">{{ .detail }}</td>
+              <td class="ab7-ledger__years">{{ .years }}</td>
+              <td><span class="ab7-ledger__status{{ if $isNow }} is-now{{ end }}">{{ if $isNow }}Current{{ else }}Earlier{{ end }}</span></td>
+            </tr>
+            {{ end }}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
+  {{/* ================= Closing ================= */}}
+  {{ with $p.cta }}
+  <section class="ab7-close" aria-labelledby="about-cta-title">
+    <div class="ab7-wrap ab7-close__grid">
+      <div>
+        <p class="ab7-eyebrow ab7-eyebrow--light">{{ .kicker }}</p>
+        <h2 id="about-cta-title">{{ .title | safeHTML }}</h2>
+      </div>
+      <div>
+        <p>{{ .text }}</p>
+        <a class="ab7-btn ab7-btn--light" href="{{ .link | relURL }}">{{ .button }}</a>
+      </div>
+    </div>
+  </section>
+  {{ end }}
+</div>
+{{ end }}

@@ -47,7 +47,7 @@ proof:
     value: "10+"
     label: "Years of community events, trainings, and bootcamps"
   - kicker: "Community"
-    value: "100+"
+    value: "Together"
     label: "Sessions, events, and trainings run by volunteers"
   - kicker: "Tuition"
     value: "$0"

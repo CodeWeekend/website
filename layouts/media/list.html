@@ -1,0 +1,85 @@
+{{ define "main" }}
+{{- $p := .Params -}}
+{{- $feat := index $p.coverage 0 -}}{{ range $p.coverage }}{{ if .featured }}{{ $feat = . }}{{ end }}{{ end }}
+<header class="gi-hero md-hero">
+  <div class="gi-hero__inner">
+    <div class="gi-hero__text">
+      <div class="crumb"><a href="{{ "/" | relURL }}">Home</a> &middot; Media</div>
+      <div class="eyebrow alt">In the media</div>
+      <h1>CodeWeekend <em>in the news.</em></h1>
+      <p class="lead">{{ .Description }}</p>
+      <div class="gi-hero__ctas">
+        <a class="btn btn--primary gi-btn" href="#coverage">Read the coverage</a>
+        <a class="btn btn--secondary" href="mailto:{{ $p.press_email }}">Press inquiries</a>
+      </div>
+    </div>
+    <div class="md-stack" aria-hidden="true">
+      {{ range $i, $c := $p.coverage }}
+      <div class="md-clip md-clip--{{ $i }}">
+        <span class="md-clip__outlet">{{ $c.outlet }}</span>
+        <span class="md-clip__title"{{ with $c.lang }} lang="{{ . }}" dir="rtl"{{ end }}>{{ $c.title }}</span>
+        <span class="md-clip__lines"><i></i><i></i><i></i></span>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+  <div class="md-logos" aria-label="As featured in">
+    <span>As featured in</span>
+    <ul>{{ range $p.coverage }}<li>{{ .outlet }}</li>{{ end }}</ul>
+  </div>
+</header>
+
+<section class="md-coverage" id="coverage" aria-labelledby="md-cov-title">
+  <div class="pg2-wrap">
+    <div class="section-header">
+      <div class="eyebrow">Coverage</div>
+      <h2 id="md-cov-title">Stories told <em>by others.</em></h2>
+    </div>
+    {{ with $feat }}
+    <article class="md-feature">
+      <div class="md-feature__mark" aria-hidden="true">“</div>
+      <div class="md-feature__body">
+        <span class="md-tag">{{ .outlet }}{{ with .date }} · {{ . }}{{ end }}</span>
+        <h3><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }}<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+        <p>{{ .outlet }} {{ .text }}</p>
+        <a class="md-read" href="{{ .url }}" target="_blank" rel="noopener noreferrer">Read the article <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+      </div>
+    </article>
+    {{ end }}
+    <ul class="md-grid">
+      {{ range $i, $c := $p.coverage }}{{ if not $c.featured }}
+      <li class="md-card md-card--c{{ $i }}">
+        <span class="md-card__mono" aria-hidden="true">{{ $c.short }}</span>
+        <span class="md-tag">{{ $c.outlet }}{{ with $c.lang }} · فارسی{{ end }}</span>
+        <h3{{ with $c.lang }} lang="{{ . }}" dir="rtl"{{ end }}><a href="{{ $c.url }}" target="_blank" rel="noopener noreferrer">{{ $c.title }}<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+        <p>{{ $c.outlet }} {{ $c.text }}</p>
+        <a class="md-read" href="{{ $c.url }}" target="_blank" rel="noopener noreferrer">Read the article <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+      </li>
+      {{ end }}{{ end }}
+    </ul>
+    {{ with $p.note }}<p class="pt-note">{{ . }}</p>{{ end }}
+  </div>
+</section>
+
+<section class="md-press" aria-labelledby="md-press-title">
+  <div class="pg2-wrap md-press__grid">
+    <div>
+      <div class="eyebrow dark">For journalists</div>
+      <h2 id="md-press-title">Writing about <em>CodeWeekend?</em></h2>
+      <p>For press, interviews, or media inquiries, write to us. We can connect you with our team, graduates, and partners.</p>
+      <div class="md-press__ctas">
+        <a class="ct2-btn ct2-btn--main" href="mailto:{{ $p.press_email }}">{{ $p.press_email }} <span aria-hidden="true">→</span></a>
+        <button type="button" class="ct2-btn md-copy" data-copy="{{ $p.press_email }}">Copy</button>
+      </div>
+    </div>
+    <dl class="md-facts">
+      <span class="st-aside__label">Quick facts</span>
+      {{ range $p.facts }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}
+      <div class="md-facts__links"><a href="{{ "/about/" | relURL }}">About us →</a><a href="{{ "/impact/" | relURL }}">Our impact →</a><a href="{{ "/about/team/" | relURL }}">Our team →</a></div>
+    </dl>
+  </div>
+</section>
+<script>
+document.querySelectorAll(".md-copy").forEach(function (b) { b.addEventListener("click", function () { var t = b.getAttribute("data-copy"); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = "Copied ✓"; setTimeout(function () { b.textContent = "Copy"; }, 1800); }).catch(function () { location.href = "mailto:" + t; }); }); });
+</script>
+{{ end }}

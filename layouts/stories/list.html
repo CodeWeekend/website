@@ -1,19 +1,88 @@
 {{ define "main" }}
-<header class="page-header">
-  <div class="page-header__inner">
-    <div class="crumb"><a href="{{ "/" | relURL }}">Home</a> &middot; Stories</div>
-    <h1>{{ .Title }}</h1>
-    {{ with .Description }}<p class="lead page-header__lead">{{ . }}</p>{{ end }}
-  </div>
-</header>
+{{- $pages := sort .Pages "Params.weight" -}}
+{{- $lead := index $pages 0 -}}
+{{ range $pages }}{{ if .Params.featured }}{{ $lead = . }}{{ end }}{{ end }}
+{{- $ordered := slice $lead -}}{{ range $pages }}{{ if ne . $lead }}{{ $ordered = $ordered | append . }}{{ end }}{{ end }}
 
-<section class="stories-block" style="border-top: none;">
-  <div class="stories-block__inner">
-    <div class="story-grid">
-      {{ range .Pages.ByDate.Reverse }}
-        {{ partial "story-card.html" . }}
+<header class="gi-hero sx2-hero">
+  <div class="gi-hero__inner">
+    <div class="gi-hero__text">
+      <div class="crumb"><a href="{{ "/" | relURL }}">Home</a> &middot; Stories</div>
+      <div class="eyebrow alt">Student stories</div>
+      <h1>Every graduate <em>has a story.</em></h1>
+      {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+      <div class="gi-hero__ctas">
+        <a class="btn btn--primary gi-btn" href="#stories">Read their stories</a>
+        <a class="btn btn--secondary" href="{{ "/alumni/" | relURL }}">Meet all alumni</a>
+      </div>
+    </div>
+    <div class="sx2-fan">
+      {{ range $i, $s := first 4 $ordered }}
+      <a class="sx2-polaroid sx2-polaroid--{{ $i }}" href="{{ $s.RelPermalink }}">
+        {{ partial "story-portrait.html" $s }}
+        <span class="sx2-polaroid__name">{{ $s.Params.student_name }}</span>
+        <span class="sx2-polaroid__role">{{ $s.Params.role_now }}</span>
+      </a>
       {{ end }}
     </div>
   </div>
+</header>
+
+<div class="sx2-marquee" aria-hidden="true">
+  <div class="sx2-marquee__track">
+    {{ range seq 2 }}{{ range $ordered }}<span>“{{ .Params.quote | plainify | truncate 90 }}” <b>— {{ index (split .Params.student_name " ") 0 }}</b></span>{{ end }}{{ end }}
+  </div>
+</div>
+
+<section class="sx2-stories" id="stories" aria-label="Student stories">
+  {{ range $i, $s := $ordered }}
+  {{- $role := .Params.role_now -}}{{ with .Params.employer }}{{ if ne . "Industry" }}{{ $role = printf "%s · %s" $role . }}{{ end }}{{ end -}}
+  <article class="sx2-row{{ if modBool $i 2 }}{{ else }} sx2-row--flip{{ end }}" data-sx-reveal>
+    <a class="sx2-row__media" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+      {{ partial "story-portrait.html" . }}
+      <span class="sx2-row__num">0{{ add $i 1 }}</span>
+    </a>
+    <div class="sx2-row__body">
+      <span class="sx2-row__tag">{{ .Params.cohort }}{{ if .Params.featured }} · Featured{{ end }}</span>
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ with .Params.quote }}<blockquote>“{{ . | plainify }}”</blockquote>{{ end }}
+      <div class="sx2-path">
+        <span><small>Then</small>{{ .Params.program }} student</span>
+        <i aria-hidden="true"></i>
+        <span class="is-now"><small>Now</small>{{ .Params.role_now }}</span>
+      </div>
+      <p class="sx2-row__who"><strong>{{ .Params.student_name }}</strong></p>
+      <a class="sx2-row__more" href="{{ .RelPermalink }}">Read {{ index (split .Params.student_name " ") 0 }}’s story <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+  {{ end }}
 </section>
+
+<section class="sx2-next">
+  <div class="sx2-next__inner">
+    <div class="sx2-next__text">
+      <div class="eyebrow dark">Your turn</div>
+      <h2>The next story <em>could be yours.</em></h2>
+      <p>Register your interest in a future cohort, or help someone else begin theirs.</p>
+      <div class="gi-closing__ctas">
+        <a class="btn gi-btn" href="{{ "/get-involved/apply/" | relURL }}">Register your interest</a>
+        <a class="btn gi-btn--outline" href="{{ "/get-involved/" | relURL }}">Get involved</a>
+      </div>
+    </div>
+    <div class="sx2-blank" aria-hidden="true">
+      <span class="sx2-blank__photo">?</span>
+      <span class="sx2-blank__name">Your name here</span>
+      <span class="sx2-blank__role">Class of 20<span class="sx2-blank__cursor">__</span></span>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var rows = document.querySelectorAll("[data-sx-reveal]");
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { rows.forEach(function (r) { r.classList.add("is-in"); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }); }, { threshold: 0.18 });
+  rows.forEach(function (r) { io.observe(r); });
+})();
+</script>
 {{ end }}

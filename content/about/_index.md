@@ -1,56 +1,259 @@
 ---
 title: "About CodeWeekend"
 description: "An inclusive community of developers. Founded in Kabul in 2014, evolved into a fully-live coding bootcamp for Afghan youth, and now incorporated as a non-profit society in British Columbia, Canada."
+styles:
+  - "css/demo-day.css"
+scripts:
+  - "js/about.js"
+
+hero_title: "A community since 2014. <em>Every chapter built the next.</em>"
+hero:
+  photos:
+    - src: "/images/news/bootcamp-2021.jpg"
+      caption: "Live, hands-on teaching"
+    - src: "/images/news/learn-coding.jpg"
+      caption: "Community sessions in Kabul"
+    - src: "/images/news/bootcamp-2026-demo-3.jpg"
+      caption: "Demo Day 2026, online"
+
+highlights:
+  - word: "Kabul"
+    label: "Where it all began, in 2014"
+  - word: "Fully live"
+    label: "Every class taught by a working developer"
+  - word: "Women & girls"
+    label: "The focus of our Web & AI Bootcamp"
+  - word: "Non-profit"
+    label: "Registered in British Columbia, Canada"
+
+what:
+  kicker: "What we do"
+  statement: "CodeWeekend is a web developer accelerator program that delivers training and mentorship to help committed individuals learn how to code and find new — or better — jobs in the market."
+  text: "Our goal is to create learning and career-growth opportunities for developers in places of need: to help them enhance their programming skills and access a network of opportunities to grow."
+  pillars:
+    - icon: "live"
+      title: "Train"
+      text: "We run intensive, fully-live training programs with qualified instructors."
+    - icon: "mentor"
+      title: "Mentor"
+      text: "Mentors guide learners along a market-assessed, practical curriculum."
+    - icon: "career"
+      title: "Grow"
+      text: "Developers enhance their programming skills and access a network of opportunities to grow."
+
+who:
+  kicker: "Who we serve"
+  title: "Afghan youth, <em>wherever they are.</em>"
+  photo: "/images/news/bootcamp-2026-fund.jpg"
+  photo_alt: "A young woman in a headscarf studying on a laptop"
+  photos_caption: "CodeWeekend graduates at work: Hananeh Mojadadi (2025), Zarara Kazimi and Roqia Stanikzai (2026)."
+  photos:
+    - src: "/images/stories/2025/hananeh-mojadadi.webp"
+      alt: "Hananeh Mojadadi, a 2025 CodeWeekend graduate, coding on a laptop"
+      link: "/stories/hananeh-mojadadi/"
+    - src: "/images/stories/2026/zarara-kazimi.webp"
+      alt: "Zarara Kazimi, a 2026 CodeWeekend graduate, working on a laptop"
+      link: "/stories/zarara-kazimi/"
+    - src: "/images/stories/2026/roqia-stanikzai.webp"
+      alt: "Roqia Stanikzai, a 2026 CodeWeekend graduate, coding on a laptop"
+      link: "/stories/roqia-stanikzai/"
+  paragraphs:
+    - "CodeWeekend was founded in Kabul, Afghanistan in 2014 — first as a community for developers, then evolving into a structured bootcamp program. Today, we serve Afghan youth in-country, in diaspora across the region, and increasingly women and girls who have been disproportionately affected by recent events."
+    - "Our **2026 Web & AI Development Bootcamp** is a 12-week program created specifically for women and girls in Afghanistan. It builds on the access and scholarship support established with the [Linda Norgrove Foundation](https://lindanorgrovefoundation.org) in 2025."
+  audiences:
+    - "Inside Afghanistan"
+    - "In diaspora across the region"
+    - "Women and girls"
+  link_text: "Explore our programs"
+  link: "/programs/"
+
+history:
+  kicker: "Our journey"
+  title: "From a Kabul community <em>to a Canadian non-profit.</em>"
+  lead: "A short record of how CodeWeekend grew, chapter by chapter, from a volunteer community in Kabul to a registered non-profit teaching women and girls in Afghanistan."
+  hint: "Swipe or use the arrows"
+  items:
+    - year: "2014"
+      short: "Founded"
+      place: "Kabul"
+      title: "A community for developers"
+      text: "CodeWeekend was founded by **Jamshid Hashimi on June 4, 2014**. Since then, the community — managed by a group of volunteers — has run sessions, events, and trainings for developers across cities in Afghanistan."
+      photo: "/images/news/learn-coding.jpg"
+      photo_alt: "A full lecture hall at a CodeWeekend community session at Kardan University in Kabul"
+      figures:
+        - value: "4 June"
+          label: "founding day, 2014"
+    - year: "2019"
+      short: "First Bootcamp"
+      place: "Kabul"
+      title: "The first Coding Bootcamp"
+      text: "In 2019, we launched our first structured Coding Bootcamp. The pilot program was completely free of charge."
+      figures:
+        - value: "12"
+          label: "graduates from the first pilot"
+        - value: "Free"
+          label: "for every learner"
+    - year: "2021"
+      short: "Remote"
+      place: "Online"
+      title: "Fully remote"
+      text: "After the events of August 2021, we expanded the bootcamp into a remote, full-time offering serving Afghan youth both inside and outside Afghanistan."
+      figures:
+        - value: "75"
+          label: "participants"
+        - value: "6"
+          label: "months, live & full-time"
+      link: "/news/codeweekend-bootcamp-2021/"
+      link_text: "Read the 2021 cohort record"
+    - year: "2022"
+      short: "Scholarships"
+      place: "Online"
+      title: "More access for more learners"
+      text: "More than 250 people applied for the third cohort. Hackajob funded scholarships for women, and Scrimba gave learners a year of premium access."
+      photo: "/images/news/updates-2022-student-work.jpg"
+      photo_alt: "A student's admin dashboard project, with charts and a sales overview, open on a desktop monitor"
+      figures:
+        - value: "250+"
+          label: "applied"
+        - value: "30"
+          label: "joined"
+        - value: "20"
+          label: "Hackajob scholarships for women"
+      link: "/news/codeweekend-updates-2022/"
+      link_text: "Read the 2022 review"
+    - year: "2024"
+      short: "Full Stack"
+      place: "Online"
+      title: "A Full Stack Development Bootcamp"
+      text: "Another cohort learned full-stack web development, fully live and online, keeping structured training going for Afghan learners."
+    - year: "2025"
+      short: "Non-profit"
+      place: "British Columbia, Canada"
+      title: "Web & AI, and a non-profit"
+      text: "In **2025**, CodeWeekend launched its Web & AI Development Bootcamp for women and girls in Afghanistan, and in **August 2025** it was officially incorporated as a **non-profit society in British Columbia, Canada** — giving us the structure to expand programs, build long-term partnerships, and ensure our support is sustainable."
+      photo: "/images/news/lnf-partnership.jpg"
+      photo_alt: "Announcement graphic: CodeWeekend 2025 is supported by the Linda Norgrove Foundation"
+      figures:
+        - value: "280+"
+          label: "applied"
+        - value: "50"
+          label: "admitted"
+        - value: "30"
+          label: "full scholarships"
+      link: "/impact/2025/"
+      link_text: "See the 2025 cohort impact"
+    - year: "2026"
+      short: "Web & AI"
+      place: "Online"
+      title: "Building with AI"
+      text: "Graduates built their own AI-powered apps and presented them live at Demo Day."
+      photo: "/images/news/bootcamp-2026-demo-3.jpg"
+      photo_alt: "An online Demo Day: a slide of graduates' apps, video tiles of organizers and mentors, and a chat full of congratulations"
+      figures:
+        - value: "476"
+          label: "applied"
+        - value: "25"
+          label: "graduates"
+        - value: "25"
+          label: "AI-powered apps"
+      link: "/demo-day/"
+      link_text: "See Demo Day 2026"
+  sources:
+    - text: "CodeWeekend Bootcamp – 2021"
+      link: "/news/codeweekend-bootcamp-2021/"
+    - text: "CodeWeekend Updates – 2022"
+      link: "/news/codeweekend-updates-2022/"
+    - text: "Becoming a non-profit, 2025"
+      link: "/news/becoming-nonprofit/"
+    - text: "Our full impact record"
+      link: "/impact/"
+
+different:
+  kicker: "What makes us different"
+  title: "How we teach, <em>and why it works.</em>"
+  items:
+    - title: "Live instruction, every session."
+      icon: "live"
+      text: "Every class is taught live by a working developer — never pre-recorded, never asynchronous-only. Cohorts move through the curriculum together."
+    - title: "A market-assessed curriculum."
+      icon: "curriculum"
+      text: "We've built and refined our curriculum across more than a decade of teaching, with continuous input from the developers and hiring managers who actually work in the market."
+    - title: "Practice, practice, practice."
+      icon: "code"
+      text: "We know how learning works, so we focus heavily on getting our students to build — a lot. By graduation, every student has built projects they're proud to put on a portfolio."
+    - title: "Expert trainers."
+      icon: "mentor"
+      text: "Our trainers and mentors are experienced developers from the industry, with both theoretical and practical knowledge."
+    - title: "Career support."
+      icon: "career"
+      text: "We help learners strengthen portfolios, practise professional communication, meet mentors, and connect with internship and employment opportunities. Outcomes vary by learner and market conditions, so we report verified results rather than promise a job."
+    - title: "Community."
+      icon: "community"
+      text: "The CodeWeekend Slack and alumni network is active and supportive long after graduation. Many of our alumni have become mentors, partners, and instructors themselves."
+
+  evidence:
+    title: "From first build to Demo Day"
+    note: "Student work from the 2026 Web & AI Development Bootcamp."
+    link: "/news/bootcamp-2026-from-first-build-to-demo-day/"
+    link_text: "Read how the 2026 cohort learned"
+    items:
+      - src: "/images/news/bootcamp-2026-path-webpage.jpg"
+        alt: "Maryam Hamrah's personal webpage: a hero introducing her as a front-end developer, with an illustrated portrait and an About section"
+        caption: "A first personal webpage, by Maryam Hamrah"
+      - src: "/images/news/bootcamp-2026-path-js.jpg"
+        alt: "Lima Rahimzai's portfolio listing three earlier bootcamp projects: Infinity Cinema, a movie theater website; SchoolHub, a school portal; and NovaInvoice, a freelance invoice application"
+        caption: "A portfolio of earlier projects, by Lima Rahimzai"
+      - src: "/images/news/bootcamp-2026-maryam-hamrah.jpg"
+        alt: "Maryam Hamrah presenting Launchpad during CodeWeekend Demo Day 2026, with attendees reacting in the video call"
+        caption: "Presenting Launchpad live at Demo Day 2026"
+voices:
+  kicker: "In their words"
+
+alumni_strip:
+  text: "Many of our alumni have become mentors, partners, and instructors themselves."
+  link_text: "Meet our alumni"
+  link: "/alumni/"
+
+team:
+  kicker: "Meet the team"
+  title: "The people <em>behind the program.</em>"
+  text: "CodeWeekend is run by a small team of working developers, instructors, and operations staff. Our mentors are working engineers from companies in the US, Europe, and Asia who volunteer their time."
+  link_text: "Meet the team"
+  link: "/about/team/"
+
+partners:
+  kicker: "Our partners"
+  title: "Opportunity is built <em>together.</em>"
+  intro: "Since 2025, the Web & AI program has been made possible by the [Linda Norgrove Foundation](https://lindanorgrovefoundation.org), which funds full scholarships along with internet access for participants. In 2026, GiveInternet also provided laptops to 10 students and internet support to more than 30. In previous years, we've also partnered with [Hackajob](https://hackajob.com) (20 scholarships for women) and [Scrimba](https://scrimba.com) (premium course access for 100 students)."
+  items:
+    - name: "Linda Norgrove Foundation"
+      role: "Scholarships & internet"
+      url: "https://lindanorgrovefoundation.org"
+      logo: "/images/partners/linda-norgrove-foundation.webp"
+      years: "2025 – present"
+      detail: "Our scholarship partner since 2025, making each Web & AI cohort free to join and keeping learners connected to every live class"
+    - name: "GiveInternet"
+      role: "Laptops & connectivity"
+      url: "https://giveinternet.org"
+      logo: "/images/partners/giveinternet.webp"
+      years: "2026"
+      detail: "Laptops for 10 students and internet support for more than 30"
+    - name: "Hackajob"
+      role: "Scholarships for women"
+      url: "https://hackajob.com"
+      years: "2022"
+      detail: "20 scholarships for women"
+    - name: "Scrimba"
+      role: "Premium course access"
+      url: "https://scrimba.com"
+      logo: "/images/partners/scrimba.webp"
+      years: "2021 – 2022"
+      detail: "Premium course access for 100 students"
+
+cta:
+  kicker: "Get involved"
+  title: "Partner with us <em>on the next cohort.</em>"
+  text: "If you'd like to partner with us — whether through scholarships, internships, or hiring graduates — visit our Get Involved page."
+  button: "Get involved"
+  link: "/get-involved/"
 ---
-
-## What we do
-
-CodeWeekend is a web developer accelerator program that delivers training and mentorship to help committed individuals learn how to code and find new — or better — jobs in the market.
-
-Our goal is to create learning and career-growth opportunities for developers in places of need: to help them enhance their programming skills and access a network of opportunities to grow.
-
-To achieve this goal, we run intensive, fully-live training programs with qualified instructors and mentors along a market-assessed practical curriculum.
-
-## Who we serve
-
-CodeWeekend was founded in Kabul, Afghanistan in 2014 — first as a community for developers, then evolving into a structured bootcamp program. Today, we serve Afghan youth in-country, in diaspora across the region, and increasingly women and girls who have been disproportionately affected by recent events.
-
-Our **2026 Web & AI Development Bootcamp** is a 12-week program created specifically for women and girls in Afghanistan. It builds on the access and scholarship support established with the [Linda Norgrove Foundation](https://lindanorgrovefoundation.org) in 2025.
-
-## A short history
-
-CodeWeekend was founded by **Jamshid Hashimi on June 4, 2014**. Since then, the community — managed by a group of volunteers — has run more than a hundred sessions, events, and trainings for developers across cities in Afghanistan.
-
-In 2019, we launched our first structured Coding Bootcamp. The pilot program was completely free of charge; we accepted 20 participants and graduated 12. After the events of August 2021, we expanded the bootcamp into a remote, full-time offering serving Afghan youth both inside and outside Afghanistan.
-
-In **2025**, CodeWeekend launched its Web & AI Development Bootcamp for women and girls in Afghanistan, and in **August 2025** it was officially incorporated as a **non-profit society in British Columbia, Canada** — giving us the structure to expand programs, build long-term partnerships, and ensure our support is sustainable.
-
-## What makes us different
-
-**Live instruction, every session.**
-Every class is taught live by a working developer — never pre-recorded, never asynchronous-only. Cohorts move through the curriculum together.
-
-**A market-assessed curriculum.**
-We've built and refined our curriculum across more than a decade of teaching, with continuous input from the developers and hiring managers who actually work in the market.
-
-**Practice, practice, practice.**
-We know how learning works, so we focus heavily on getting our students to build — a lot. By graduation, every student has built projects they're proud to put on a portfolio.
-
-**Expert trainers.**
-Our trainers and mentors are experienced developers from the industry, with both theoretical and practical knowledge.
-
-**Career support.**
-We help learners strengthen portfolios, practise professional communication, meet mentors, and connect with internship and employment opportunities. Outcomes vary by learner and market conditions, so we report verified results rather than promise a job.
-
-**Community.**
-The CodeWeekend Slack and alumni network is active and supportive long after graduation. Many of our alumni have become mentors, partners, and instructors themselves.
-
-## Meet the team
-
-CodeWeekend is run by a small team of working developers, instructors, and operations staff. Our mentors are working engineers from companies in the US, Europe, and Asia who volunteer their time. See our [team page](/about/team/) for the people behind the program.
-
-## Our partners
-
-Since 2025, the Web & AI program has been made possible by the [Linda Norgrove Foundation](https://lindanorgrovefoundation.org), which has funded 30 full scholarships each year along with internet access for participants. In 2026, GiveInternet also provided laptops to 10 students and internet support to more than 30. In previous years, we've also partnered with [Hackajob](https://hackajob.com) (20 scholarships for women) and [Scrimba](https://scrimba.com) (premium course access for 100 students).
-
-If you'd like to partner with us — whether through scholarships, internships, or hiring graduates — visit our [Get Involved](/get-involved/) page.

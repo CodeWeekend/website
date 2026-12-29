@@ -2,52 +2,55 @@
 {{- $p := .Params -}}
 
 {{ with $p.hero }}
-{{- $applied := int .applied -}}
-{{- $seats := int .seats -}}
-<header class="im-hero">
-  <div class="im-hero__inner">
-    <div class="im-hero__text">
+{{- $faces := slice -}}
+{{- range site.Data.demo_day_students -}}
+  {{- $img := .image | default "" -}}
+  {{- $thumb := printf "/images/students-photo/thumbs/%s.jpg" (path.BaseName $img) -}}
+  {{- if and $img (not (strings.Contains $img "placeholder")) (fileExists (printf "static%s" $thumb)) }}{{ $faces = $faces | append (dict "img" $thumb "name" .name "tag" "Class of 2026") }}{{ end -}}
+{{- end -}}
+{{- range site.Data.alumni -}}
+  {{- if and .image (not (strings.Contains .image "placeholder")) (fileExists (printf "static%s" .image)) .cohort_year }}{{ $faces = $faces | append (dict "img" .image "name" .name "tag" (printf "Class of %v" .cohort_year)) }}{{ end -}}
+{{- end -}}
+<header class="im2-hero">
+  <span class="im2-hero__glow" aria-hidden="true"></span>
+  <div class="im2-hero__inner">
+    <div class="im2-hero__text">
       <div class="crumb"><a href="{{ "/" | relURL }}">Home</a> &middot; Impact</div>
       <div class="eyebrow dark">{{ .eyebrow }}</div>
       <h1>{{ .title | safeHTML }}</h1>
-      <p class="lead">{{ .lead }}</p>
+      <p class="im2-hero__lead">{{ .lead }}</p>
       <div class="im-hero__ctas">
-        <a class="btn gi-btn" href="#timeline">Explore the record</a>
+        <a class="btn gi-btn" href="#timeline">Explore our story</a>
         <a class="btn gi-btn--outline" href="{{ "/get-involved/donate/" | relURL }}">Support the next cohort</a>
       </div>
     </div>
-
-    <figure class="im-dots" role="img" aria-label="{{ $applied }} applications to the {{ .panel_kicker }}; {{ $seats }} were offered a seat.">
-      <div class="im-dots__head" aria-hidden="true">
-        <span class="im-dots__kicker">{{ .panel_kicker }}</span>
-        <div class="im-dots__nums">
-          <span class="im-dots__num"><strong>{{ $applied }}</strong>applications</span>
-          <span class="im-dots__num im-dots__num--seat"><strong>{{ $seats }}</strong>seats</span>
-        </div>
-      </div>
-      <div class="im-dots__grid" aria-hidden="true">
-        {{- $lit := 0 -}}
-        {{- $step := div $applied $seats -}}
-        {{- $picks := slice -}}
-        {{- range $k := seq 0 (sub $seats 1) -}}
-        {{- $jitter := mod (add (mul $k $k 7) (mul $k 3) 4) $step -}}
-        {{- $picks = $picks | append (add (div (mul $k $applied) $seats) $jitter) -}}
-        {{- end -}}
-        {{- range $i := seq 0 (sub $applied 1) -}}
-        {{- if in $picks $i -}}
-        {{- $lit = add $lit 1 -}}
-        <i class="is-seat" style="--d: {{ mul $lit 40 }}ms"></i>
-        {{- else -}}
-        <i></i>
-        {{- end -}}
-        {{- end -}}
-      </div>
-      <figcaption>{{ .panel_caption }}</figcaption>
-    </figure>
+    {{ with $faces }}
+    <div class="im2-visual" aria-hidden="true">
+    <div class="im2-mosaic">
+      {{ range $c := seq 0 2 }}
+      <div class="im2-col im2-col--{{ $c }}"><div class="im2-col__track">
+        {{ range seq 2 }}{{ range $i, $f := $faces }}{{ if eq (mod $i 3) $c }}
+        <figure class="im2-face"><img src="{{ $f.img | relURL }}" alt="" loading="lazy" decoding="async"><figcaption>{{ $f.tag }}</figcaption></figure>
+        {{ end }}{{ end }}{{ end }}
+      </div></div>
+      {{ end }}
+    </div>
+      <div class="im2-float im2-float--a"><strong>25</strong><span>graduates<br>in 2026</span></div>
+      <div class="im2-float im2-float--b"><span class="im2-float__dot"></span>25 apps built &amp; presented live</div>
+    </div>
+    {{ end }}
   </div>
 
+  {{ with .highlights }}
+  <div class="im2-stats" aria-label="Highlights">
+    {{ range . }}
+    <div class="im2-stat"><strong data-ir-count="{{ .value }}">{{ .value }}</strong><span>{{ .label }}</span></div>
+    {{ end }}
+  </div>
+  {{ end }}
+
   {{ with .ribbon }}
-  <nav class="im-ribbon" aria-label="Jump to a year">
+  <nav class="im-ribbon im2-ribbon" aria-label="Jump to a year">
     <ol>
       {{ range . }}
       <li><a href="#y{{ .year }}"><span>{{ .year }}</span>{{ .label }}</a></li>
@@ -68,9 +71,33 @@
     </div>
     <ol class="pg-glance__list">
       {{ range .items }}
-      <li><strong>{{ .value }}</strong><span>{{ .label }}</span></li>
+      <li><strong{{ if not (findRE `^[0-9$]` .value) }} class="is-word"{{ end }}>{{ .value }}</strong><span>{{ .label }}</span></li>
       {{ end }}
     </ol>
+  </div>
+</section>
+{{ end }}
+
+{{ with $p.voices }}
+<section class="im-voices" aria-labelledby="im-voices-title">
+  <div class="pg2-wrap">
+    <div class="im-voices__head">
+      <div class="eyebrow alt">{{ .eyebrow }}</div>
+      <h2 id="im-voices-title">{{ .title | safeHTML }}</h2>
+    </div>
+    <ul class="im-voices__grid">
+      {{ range $i, $v := .items }}
+      <li class="im-voice im-voice--{{ $i }}">
+        <span class="im-voice__mark" aria-hidden="true">“</span>
+        <blockquote><p>{{ $v.quote }}</p></blockquote>
+        <div class="im-voice__who">
+          <img src="{{ $v.photo | relURL }}" alt="" width="56" height="56" loading="lazy" decoding="async">
+          <span><strong>{{ $v.name }}</strong>Class of 2026 · {{ $v.project }}</span>
+          <a href="{{ $v.url | relURL }}">Read her story <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+      {{ end }}
+    </ul>
   </div>
 </section>
 {{ end }}
@@ -87,8 +114,7 @@
     <div class="im-demand__grid">
       <div class="im-chart">
         <div class="im-chart__legend" aria-hidden="true">
-          <span class="im-key im-key--applied">Applications</span>
-          <span class="im-key im-key--seats">Seats</span>
+          <span class="im-key im-key--applied">Applications from Afghan learners</span>
         </div>
         <ol class="im-chart__rows">
           {{ range .rows }}
@@ -96,10 +122,9 @@
             <span class="im-chart__year">{{ .year }}</span>
             <span class="im-chart__track" aria-hidden="true">
               <span class="im-chart__bar" style="--w: {{ printf "%.1f" (div (mul (float .applied) 100) $max) }}%">
-                <span class="im-chart__seats" style="--s: {{ printf "%.1f" (div (mul (float .seats) 100) (float .applied)) }}%"></span>
               </span>
             </span>
-            <span class="im-chart__nums"><strong>{{ .applied_label }}</strong> applied <span aria-hidden="true">·</span> <b>{{ .seats }}</b> {{ .seats_label }}</span>
+            <span class="im-chart__nums"><strong>{{ .applied_label }}</strong> applications</span>
           </li>
           {{ end }}
         </ol>
@@ -180,28 +205,22 @@
       <p>{{ .lead }}</p>
       <div class="im-cohort__links">
         <a class="btn gi-btn" href="{{ .report_url | relURL }}">{{ .report_text }}</a>
+        {{ with .projects_text }}<a class="btn gi-btn--outline" href="{{ "/projects/" | relURL }}">{{ . }}</a>{{ end }}
         <a class="im-cohort__story" href="{{ .story_url | relURL }}">{{ .story_text }}</a>
       </div>
     </div>
-    {{- $stages := .stages -}}
-    {{- $max := float (index $stages 0).value -}}
-    {{- $last := sub (len $stages) 1 -}}
-    <ol class="im-funnel">
-      {{ range $i, $s := $stages }}
-      {{- $next := index $stages (cond (lt $i $last) (add $i 1) $i) -}}
-      {{- $a := mul 100 (math.Sqrt (div (float $s.value) $max)) -}}
-      {{- $b := mul 100 (math.Sqrt (div (float $next.value) $max)) -}}
-      <li style="--i: {{ $i }}; --a: {{ printf "%.1f" $a }}%; --b: {{ printf "%.1f" $b }}%">
-        <span class="im-funnel__step">{{ printf "%02d" (add $i 1) }}</span>
-        <strong>{{ $s.value }}</strong>
-        <div class="im-funnel__track" aria-hidden="true">
-          <i class="im-funnel__band"></i>
-        </div>
-        <span class="im-funnel__label">{{ $s.label }}</span>
-        {{ with $s.note }}<em class="im-funnel__note">{{ . }}</em>{{ end }}
+    {{ with .showcase }}
+    <ul class="im-apps">
+      {{ range $i, $s := first 4 . }}
+      <li class="im-app im-app--{{ $i }}">
+        <a href="{{ "/projects/" | relURL }}">
+          <img src="{{ $s.img | relURL }}" alt="{{ $s.alt }}" loading="lazy" decoding="async" width="800" height="1127">
+          <span class="im-app__cap"><strong>{{ $s.project }}</strong>{{ $s.name }}</span>
+        </a>
       </li>
       {{ end }}
-    </ol>
+    </ul>
+    {{ end }}
   </div>
 </section>
 {{ end }}
@@ -240,6 +259,7 @@
         <span class="gi-icon" aria-hidden="true">{{ partial "gi-icon.html" .icon }}</span>
         <h3>{{ .title }}</h3>
         <p>{{ .text }}</p>
+        {{ if .link }}<a class="im-reporting__link" href="{{ .link | relURL }}">{{ .link_text }} <span aria-hidden="true">→</span></a>{{ end }}
       </li>
       {{ end }}
     </ul>
@@ -260,4 +280,17 @@
   </div>
 </section>
 {{ end }}
+<script>
+(function () {
+  var w = document.querySelector(".im2-stats"); if (!w) return;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  w.classList.add("is-in"); if (reduce) return;
+  w.querySelectorAll("[data-ir-count]").forEach(function (el) {
+    var m = el.getAttribute("data-ir-count").match(/^(\d+)(.*)$/); if (!m) return;
+    var end = +m[1], suf = m[2], t0 = null;
+    function step(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 1400); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  });
+})();
+</script>
 {{ end }}

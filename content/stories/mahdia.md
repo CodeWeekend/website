@@ -14,6 +14,7 @@ description: "From Panjshir, Afghanistan: Mahdia built and launched her own pers
 image: "/images/stories/mahdia.svg"
 image_alt: "Mahdia Khamoosh — initials avatar (real photo pending consent)"
 featured: true
+location: "Panjshir, Afghanistan"
 weight: 5
 ---
 
@@ -34,3 +35,4 @@ Mahdia's journey started with the website she built in her first weeks.
 Every website, every app, every new idea is more than code. It is a step toward a brighter future, showing the strength and imagination of the people who built it.
 
 We're proud to have had Mahdia in the 2025 cohort, and we can't wait to see what she builds next.
+

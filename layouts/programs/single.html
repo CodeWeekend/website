@@ -1,40 +1,107 @@
 {{ define "main" }}
-<section class="program-hero">
-  <div class="program-hero__inner">
-    <div class="crumb"><a href="{{ "/" | relURL }}">Home</a> &middot; <a href="{{ "/programs/" | relURL }}">Programs</a> &middot; {{ .Title }}</div>
-    <div class="eyebrow {{ if eq .Params.accent "warm" }}alt{{ end }}">{{ .Params.status_label }} program · {{ .Params.status }}</div>
-    <h1>{{ .Title }}</h1>
-    <p class="lead program-hero__sub">{{ .Description }}</p>
-
-    <div class="program-hero__meta-grid">
-      <div class="program-hero__meta-item">
-        <h4>Duration</h4>
-        <div class="v">{{ .Params.duration }}</div>
-      </div>
-      <div class="program-hero__meta-item">
-        <h4>Format</h4>
-        <div class="v">{{ .Params.format }}</div>
-      </div>
-      <div class="program-hero__meta-item">
-        <h4>{{ if .Params.prerequisite }}Prerequisite{{ else }}Level{{ end }}</h4>
-        <div class="v">{{ if .Params.prerequisite }}{{ .Params.prerequisite }}{{ else }}{{ .Params.level }}{{ end }}</div>
-      </div>
-      <div class="program-hero__meta-item">
-        <h4>Tuition</h4>
-        <div class="v">{{ .Params.tuition | default "Free" }}</div>
+{{- $p := .Params -}}
+{{- $apply := "/get-involved/apply/" | relURL -}}
+{{- $warm := eq $p.accent "warm" -}}
+<header class="gi-hero pg2-hero{{ if $warm }} pg2-hero--warm{{ end }}">
+  <div class="gi-hero__inner">
+    <div class="gi-hero__text">
+      <div class="crumb"><a href="{{ "/" | relURL }}">Home</a> &middot; <a href="{{ "/programs/" | relURL }}">Programs</a> &middot; {{ $p.card_title | default .Title }}</div>
+      <div class="pg2-chips"><span class="pg2-chip pg2-chip--main">{{ $p.card_chip | default $p.status_label }}</span>{{ if ne $p.status_label ($p.card_chip | default "") }}<span class="pg2-chip">{{ $p.status_label }}</span>{{ end }}</div>
+      <h1>{{ .Title }}</h1>
+      <p class="lead">{{ .Description }}</p>
+      <div class="gi-hero__ctas">
+        <a class="btn btn--primary gi-btn" href="{{ $apply }}">{{ $p.cta_label | default "Register your interest" }}</a>
+        <a class="btn btn--secondary" href="#journey">See the curriculum</a>
       </div>
     </div>
-
-    <div style="margin-top: 48px;">
-      <a href="{{ .Site.Params.applyFormUrl | relURL }}" class="btn btn--primary">{{ .Params.cta_label | default "Apply now" }}</a>
+    {{ with $p.posters }}
+    <div class="pj-fan pg2-visual" aria-hidden="true">
+      {{ range $i, $x := first 3 . }}<img class="pj-fan__p pj-fan__p--{{ $i }}" src="{{ $x.src | relURL }}" alt="" width="800" height="1127" decoding="async">{{ end }}
+      <span class="pj-fan__badge"><strong>{{ $p.visual_caption | default "Built by graduates" }}</strong></span>
     </div>
+    {{ else }}
+    <figure class="mt-scene pg2-code" aria-label="Illustration of a code editor showing the topics of the {{ .Title }}">
+      <div class="mt-win">
+        <div class="mt-win__bar"><span class="mt-win__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mt-win__title">curriculum.ts</span></div>
+        <pre class="mt-code" aria-hidden="true"><code>{{ range $i, $ph := $p.phases }}<span class="n">{{ add $i 1 }}</span> <b>phase</b>(<u>"{{ $ph.title }}"</u>)
+{{ end }}<span class="n">{{ add (len $p.phases) 1 }}</span> <i>// {{ $p.duration }} · {{ $p.format }}</i></code></pre>
+        <div class="pg2-code__skills" aria-hidden="true">{{ range first 6 $p.skills }}<span>{{ . }}</span>{{ end }}</div>
+      </div>
+      <div class="ap-free pg2-code__badge"><strong>{{ $p.duration | replaceRE " months" "" }}</strong><span>months</span></div>
+    </figure>
+    {{ end }}
+  </div>
+</header>
+
+<section class="pg2-facts" aria-label="Program facts">
+  <ul>
+    <li><span>Duration</span><strong>{{ $p.duration }}</strong></li>
+    <li><span>Format</span><strong>{{ $p.format }}</strong></li>
+    <li><span>{{ if $p.prerequisite }}Prerequisite{{ else }}Level{{ end }}</span><strong>{{ $p.prerequisite | default $p.level }}</strong></li>
+    <li><span>Tuition</span><strong>{{ $p.tuition | default "Free" }}</strong></li>
+  </ul>
+</section>
+
+<section class="pg2-who">
+  <div class="pg2-wrap">
+    <ul class="pg2-who__grid">
+      {{ with $p.audience }}<li><span class="gi-icon gi-icon--muted" aria-hidden="true">{{ partial "gi-icon.html" "users" }}</span><h3>Who it’s for</h3><p>{{ . }}</p></li>{{ end }}
+      {{ with $p.outcome }}<li><span class="gi-icon gi-icon--muted" aria-hidden="true">{{ partial "gi-icon.html" "star" }}</span><h3>What you leave with</h3><p>{{ . }}</p></li>{{ end }}
+      {{ with $p.teach }}<li><span class="gi-icon gi-icon--muted" aria-hidden="true">{{ partial "gi-icon.html" "user-check" }}</span><h3>How it’s taught</h3><p>{{ . }}</p></li>{{ end }}
+      {{ with $p.history }}<li><span class="gi-icon gi-icon--muted" aria-hidden="true">{{ partial "gi-icon.html" "clock" }}</span><h3>Run before</h3>{{ range . }}<p><strong>{{ .value }}</strong> {{ .label }}</p>{{ end }}</li>{{ end }}
+    </ul>
   </div>
 </section>
 
-<article class="prose">
-  {{ .Content }}
-</article>
+{{ with $p.phases }}
+<section class="pg2-journey" id="journey">
+  <div class="pg2-wrap">
+    <div class="section-header">
+      <div class="eyebrow dark">The journey</div>
+      <h2>Step by step, <em>{{ $p.duration }}.</em></h2>
+    </div>
+    <ol class="pg2-steps">
+      {{ range $i, $ph := . }}
+      <li style="--i: {{ $i }}"><span class="pg2-steps__n">0{{ add $i 1 }}</span><h3>{{ $ph.title }}</h3><p>{{ $ph.text }}</p></li>
+      {{ end }}
+    </ol>
+    {{ with $p.skills }}
+    <div class="pg2-skills"><span>Skills you’ll use</span><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
 
-{{ partial "blocks/promise.html" . }}
-{{ partial "blocks/get-involved.html" . }}
+<div class="st-body pg2-body">
+  <article class="st-prose">
+    {{ .Content }}
+  </article>
+  <aside class="st-aside" aria-label="Program at a glance">
+    <div class="st-aside__card">
+      <span class="st-aside__label">At a glance</span>
+      <dl>
+        <div><dt>Program</dt><dd>{{ $p.card_title | default .Title }}</dd></div>
+        <div><dt>Duration</dt><dd>{{ $p.duration }}</dd></div>
+        <div><dt>Format</dt><dd>{{ $p.format }}</dd></div>
+        <div><dt>Tuition</dt><dd>{{ $p.tuition | default "Free" }}</dd></div>
+      </dl>
+      <div class="st-aside__links">
+        <a class="ct2-btn ct2-btn--main" href="{{ $apply }}">Register your interest <span aria-hidden="true">→</span></a>
+        <a class="ct2-btn" href="{{ "/projects/" | relURL }}">See student projects</a>
+        <a class="st-aside__more" href="{{ "/programs/" | relURL }}">All programs →</a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section class="gi-closing">
+  <div class="gi-closing__inner">
+    <h2>Ready to <em>start building?</em></h2>
+    <p class="lead">Register your interest and we’ll tell you as soon as the next cohort opens.</p>
+    <div class="gi-closing__ctas">
+      <a class="btn gi-btn" href="{{ $apply }}">Register your interest</a>
+      <a class="btn gi-btn--outline" href="{{ "/get-involved/donate/" | relURL }}">Fund a seat</a>
+    </div>
+  </div>
+</section>
 {{ end }}

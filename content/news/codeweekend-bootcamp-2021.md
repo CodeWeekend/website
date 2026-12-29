@@ -97,11 +97,11 @@ Two graduates of the 2021–2022 Bootcamp on what the program changed for them.
 <div class="news-voices news-wide">
   <blockquote>
     <p>CodeWeekend is a wonderful program for any Computer Science student or graduate to go through! I graduated from the program and now I have a job!</p>
-    <footer><img class="news-voices__avatar" src="/images/alumni/circle-cropped-3-650x650-1.png" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="news-voices__who"><cite>Pourya Amire</cite><span class="news-voices__role">Junior UI/UX Designer</span></span><a class="news-voices__project" href="/stories/pourya/">His story</a></footer>
+    <footer><img class="news-voices__avatar" src="/images/alumni/circle-cropped-3-650x650-1.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="news-voices__who"><cite>Pourya Amire</cite><span class="news-voices__role">Junior UI/UX Designer</span></span><a class="news-voices__project" href="/stories/pourya/">His story</a></footer>
   </blockquote>
   <blockquote>
     <p>I learnt things that I was not able to learn in my 4 years of Computer Science class in one of the private universities. I can’t recommend it enough!</p>
-    <footer><img class="news-voices__avatar" src="/images/alumni/circle-cropped-4.png" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="news-voices__who"><cite>Mustafa Mohammadi</cite><span class="news-voices__role">Junior Software Developer</span></span><a class="news-voices__project" href="/stories/mustafa/">His story</a></footer>
+    <footer><img class="news-voices__avatar" src="/images/alumni/circle-cropped-4.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="news-voices__who"><cite>Mustafa Mohammadi</cite><span class="news-voices__role">Junior Software Developer</span></span><a class="news-voices__project" href="/stories/mustafa/">His story</a></footer>
   </blockquote>
 </div>
 

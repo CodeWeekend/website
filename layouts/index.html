@@ -72,7 +72,7 @@
     {{ range . }}
     <li>
       <span class="hm-stats__kicker">{{ .kicker }}</span>
-      <strong>{{ .value }}</strong>
+      <strong{{ if not (findRE `^[0-9$]` .value) }} class="is-word"{{ end }}>{{ .value }}</strong>
       <span class="hm-stats__label">{{ .label }}</span>
       {{ with .meter }}<span class="hm-stats__meter" aria-hidden="true"><i style="width: {{ . | safeCSS }}"></i></span>{{ end }}
     </li>

@@ -1,34 +1,166 @@
 {{ define "main" }}
-<header class="page-header">
-  <div class="page-header__inner">
-    <div class="crumb"><a href="{{ "/" | relURL }}">Home</a> &middot; {{ .Title }}</div>
-    <h1>{{ .Title }}</h1>
-    {{ with .Description }}<p class="lead page-header__lead">{{ . }}</p>{{ end }}
+{{- $posters := .Params.posters | default dict -}}
+{{- $caps := site.Data.demo_day_students -}}
+<header class="gi-hero pj-hero">
+  <div class="gi-hero__inner">
+    <div class="gi-hero__text">
+      <div class="crumb"><a href="{{ "/" | relURL }}">Home</a> &middot; {{ .Title }}</div>
+      <div class="eyebrow alt">Student projects</div>
+      <h1>Real apps. <em>Built by learners.</em></h1>
+      {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+      <div class="gi-hero__ctas">
+        <a class="btn btn--primary gi-btn" href="#capstones">Explore the capstones</a>
+        <a class="btn btn--secondary" href="{{ "/get-involved/hire/" | relURL }}">Hire a graduate</a>
+      </div>
+    </div>
+    <div class="pj-fan" aria-hidden="true">
+      {{ range $i, $n := .Params.hero_posters }}{{ with index $posters $n }}<img class="pj-fan__p pj-fan__p--{{ $i }}" src="{{ . | relURL }}" alt="" width="800" height="1127" decoding="async">{{ end }}{{ end }}
+      <span class="pj-fan__badge"><strong>Live</strong> demos you can try</span>
+    </div>
   </div>
 </header>
 
 {{ with .Content }}
-<article class="prose project-intro">{{ . }}</article>
+<section class="pj-intro">
+  <div class="pj-intro__inner">{{ . }}</div>
+</section>
 {{ end }}
 
-<section class="project-showcase" aria-labelledby="project-showcase-title">
-  <div class="project-showcase__inner">
-    <span class="eyebrow">Published work</span>
-    <h2 id="project-showcase-title">Built by the 2025 cohort</h2>
-    <ul class="project-grid">
-      {{ range site.Data.projects }}
-      <li class="project-card">
-        <img src="{{ .image | relURL }}" alt="{{ .alt }}" loading="lazy" width="1024" height="1024">
-        <div class="project-card__body">
-          <p class="project-card__meta">{{ .cohort }}</p>
-          <h3>{{ .title }}</h3>
-          <p><strong>{{ .student }}</strong></p>
-          <p>{{ .description }}</p>
-          {{ with .story }}<a href="{{ . }}">Read the student story <span aria-hidden="true">&rarr;</span></a>{{ end }}
+{{- /* ---- Build one list of projects from every cohort ---- */ -}}
+{{- $y26 := slice -}}
+{{- range $s := sort $caps "name" -}}
+  {{- $title := replace $s.project_title "-" " " -}}
+  {{- $short := index (split $title "–") 0 | strings.TrimSpace -}}{{- $short = index (split $short "(") 0 | strings.TrimSpace -}}
+  {{- $desc := $s.project_description | default "" | plainify | replaceRE `\*+` "" | replaceRE `\s+` " " -}}
+  {{- $first := index (findRE `^[^.!?]*[.!?]` $desc 1) 0 | default $desc -}}
+  {{- $y26 = $y26 | append (dict "title" $short "by" $s.name "desc" $first "img" (index $posters $s.name | default "") "demo" ($s.demo_url | default "") "cohort" "2026" "label" "Class of 2026") -}}
+{{- end -}}
+{{- $y25 := slice -}}
+{{- /* Class of 2025 showcase posters, matched by graduate name */ -}}
+{{- $p25 := dict "Marwa Noorestani" "marwa-kids-learning-hub" "Shukria Sultani" "shukria-smartnote" "Mahdia Khamoosh" "mahdia-dictionary" "Nasrin Tahsilizada" "nasrin-dream-destinations" "Muzhgan Rahimi" "muzhgan-magicquill" "Hananeh Mojadadi" "hananeh-smart-study" -}}
+{{- range site.Data.projects -}}
+  {{- $y25 = $y25 | append (dict "title" .title "by" .student "desc" .description "img" .image "shot" (not .poster) "link" (.story | default "") "linkText" "Read the story" "demo" (.demo_url | default "") "cohort" "2025" "label" "Class of 2025") -}}
+{{- end -}}
+{{- $listed := slice -}}{{- range site.Data.projects }}{{ $listed = $listed | append (printf "%s|%s" .student (lower .title)) }}{{ end -}}
+{{- range site.Data.alumni -}}
+  {{- if and .project_title .demo_url (not (in $listed (printf "%s|%s" .name (lower .project_title)))) -}}
+    {{- $desc := .project_description | default "" | plainify | replaceRE `\s+` " " -}}
+    {{- $first := index (findRE `^[^.!?]*[.!?]` $desc 1) 0 | default $desc -}}
+    {{- $y25 = $y25 | append (dict "title" (replaceRE `[^\p{L}\p{N}\s&:-]` "" .project_title | strings.TrimSpace) "by" .name "desc" $first "img" (cond (isset $p25 .name) (printf "/images/projects/2025/%s.webp" (index $p25 .name)) "") "demo" .demo_url "cohort" "2025" "label" (printf "Class of %v" (.cohort_year | default "2025"))) -}}
+  {{- end -}}
+{{- end -}}
+{{- $old := slice -}}
+{{- range site.Data.alumni -}}
+  {{- if and .portfolio_url (not .project_title) -}}
+    {{- $old = $old | append (dict "title" "Developer portfolio" "by" .name "desc" (printf "%s’s portfolio site, showing the projects and skills built since CodeWeekend." (index (split .name " ") 0)) "img" "" "demo" .portfolio_url "demoText" "Visit portfolio" "cohort" "early" "label" (printf "Class of %v" .cohort_year)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $old = $old | append (dict "title" "Admin dashboard" "by" "A 2022 bootcamp student" "desc" "A sales dashboard with charts and an overview panel, built during the 2022 bootcamp." "img" "/images/news/updates-2022-student-work.jpg" "shot" true "link" "/news/codeweekend-updates-2022/" "linkText" "Read the 2022 update" "cohort" "early" "label" "Bootcamp 2022") -}}
+{{- $groups := slice
+  (dict "key" "2026" "year" "2026" "title" "Class of 2026" "sub" "Web & AI Development Bootcamp · capstones presented at Demo Day" "items" $y26)
+  (dict "key" "2025" "year" "2025" "title" "Class of 2025" "sub" "Our first Web & AI Development Bootcamp for women and girls" "items" $y25)
+  (dict "key" "early" "year" "2019–22" "title" "Earlier cohorts" "sub" "The bootcamps that came before" "items" $old) -}}
+
+<section class="pj-caps" id="capstones" aria-labelledby="pj-caps-title">
+  <div class="pj-wrap">
+    <div class="pj-head">
+      <div>
+        <div class="eyebrow alt">Capstones &amp; portfolios from every cohort</div>
+        <h2 id="pj-caps-title">Real ideas, <em>shipped.</em></h2>
+      </div>
+      <label class="pj-search">
+        <span class="visually-hidden">Search projects</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" placeholder="Search a project or graduate" data-pj-search>
+      </label>
+    </div>
+    <div class="pj-filters" role="group" aria-label="Filter by cohort">
+      <button type="button" class="pj-filter" aria-pressed="true" data-pj-filter="all">All cohorts</button>
+      <button type="button" class="pj-filter" aria-pressed="false" data-pj-filter="2026">Class of 2026</button>
+      <button type="button" class="pj-filter" aria-pressed="false" data-pj-filter="2025">Class of 2025</button>
+      <button type="button" class="pj-filter" aria-pressed="false" data-pj-filter="early">2019–2022</button>
+    </div>
+
+    {{ range $g := $groups }}
+    <div class="pj-group pj-group--{{ $g.key }}" data-pj-group="{{ $g.key }}" id="cohort-{{ $g.key }}">
+      <div class="pj-group__head">
+        <span class="pj-group__year">{{ $g.year }}</span>
+        <div>
+          <h3>{{ $g.title }}</h3>
+          <p>{{ $g.sub }}</p>
         </div>
-      </li>
+        <span class="pj-group__count">{{ len $g.items }} {{ cond (eq (len $g.items) 1) "project" "projects" }}</span>
+      </div>
+
+      {{ if eq $g.key "early" }}
+      <div class="pj-past">
+        <div class="pj-past__text">
+          <div class="eyebrow alt">Before the archive</div>
+          <p class="pj-past__lead">These are the cohorts that built the foundation.</p>
+          <p>Between 2019 and 2022, CodeWeekend trained learners through years of change in Afghanistan, including the move to fully remote learning after August 2021. Our students built many projects in those years, but we did not yet keep a public archive, and much of that work is no longer online.</p>
+          <p>What remains is the impact. Graduates from these cohorts went on to work as developers and to teach, and some now mentor the learners who came after them.</p>
+          <div class="pj-past__ctas">
+            <a class="pj-card__demo" href="{{ "/contact/" | relURL }}">Graduated 2019–2022? Send us your project <span aria-hidden="true">→</span></a>
+            <a class="pj-card__profile" href="{{ "/impact/" | relURL }}">Our full impact record</a>
+          </div>
+        </div>
+        <ul class="pj-past__facts">
+          <li><span>2019</span><strong>12</strong><em>graduates from our first free pilot Bootcamp, in Kabul</em></li>
+          <li><span>2021</span><strong>75</strong><em>participants in a remote, full-time cohort for learners inside and outside Afghanistan</em></li>
+          <li><span>2022</span><strong>30</strong><em>learners selected from 250+ applicants, with Hackajob scholarships for 20 women</em></li>
+        </ul>
+      </div>
       {{ end }}
-    </ul>
+
+      <ul class="pj-grid">
+        {{ range $i, $p := $g.items }}
+        <li class="pj-card pj-card--c{{ mod $i 5 }}{{ if $p.shot }} pj-card--shot{{ end }}" data-pj-cohort="{{ $p.cohort }}" data-pj-text="{{ lower (printf "%s %s %s" $p.title $p.by $p.desc) }}">
+          <div class="pj-card__media">
+            {{ with $p.img }}<img src="{{ . | relURL }}" alt="{{ $p.title }} by {{ $p.by }}" loading="lazy" decoding="async" width="800" height="1127">
+            {{ else }}<span class="pj-card__art" aria-hidden="true"><b>{{ substr $p.title 0 1 }}</b><i></i><i></i><i></i></span>{{ end }}
+            <span class="pj-card__cohort pj-card__cohort--{{ $p.cohort }}">{{ $p.label }}</span>
+          </div>
+          <div class="pj-card__body">
+            <h3>{{ $p.title }}</h3>
+            <p class="pj-card__by">by <strong>{{ $p.by }}</strong></p>
+            <p class="pj-card__desc">{{ $p.desc | truncate 150 }}</p>
+            <div class="pj-card__links">
+              {{ with $p.demo }}<a class="pj-card__demo" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $p.demoText | default "Live demo" }} <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>{{ end }}
+              {{ with $p.link }}<a class="pj-card__demo pj-card__demo--soft" href="{{ . | relURL }}">{{ $p.linkText }} <span aria-hidden="true">→</span></a>{{ end }}
+              {{ if not $p.link }}<a class="pj-card__profile" href="{{ "/alumni/" | relURL }}">Profile</a>{{ end }}
+            </div>
+          </div>
+        </li>
+        {{ end }}
+      </ul>
+    </div>
+    {{ end }}
+    <p class="pj-empty" data-pj-empty hidden>No projects match that search.</p>
   </div>
 </section>
+
+<section class="gi-closing">
+  <div class="gi-closing__inner">
+    <h2>Like what <em>you see?</em></h2>
+    <p class="lead">Meet the people who built these apps, or help the next cohort build theirs.</p>
+    <div class="gi-closing__ctas">
+      <a class="btn gi-btn" href="{{ "/get-involved/hire/" | relURL }}">Hire a graduate</a>
+      <a class="btn gi-btn--outline" href="{{ "/get-involved/mentor/" | relURL }}">Become a mentor</a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var q = document.querySelector("[data-pj-search]"), cards = [].slice.call(document.querySelectorAll("[data-pj-text]")), empty = document.querySelector("[data-pj-empty]"), btns = [].slice.call(document.querySelectorAll("[data-pj-filter]")), f = "all";
+  function apply() {
+    var v = (q.value || "").trim().toLowerCase(), n = 0;
+    cards.forEach(function (c) { var hit = (f === "all" || c.getAttribute("data-pj-cohort") === f) && (!v || c.getAttribute("data-pj-text").indexOf(v) > -1); c.hidden = !hit; if (hit) n++; });
+    [].forEach.call(document.querySelectorAll("[data-pj-group]"), function (g) { var k = g.getAttribute("data-pj-group"); var any = g.querySelector("[data-pj-text]:not([hidden])"); g.hidden = !(f === "all" || f === k) || (!!v && !any); });
+    empty.hidden = n > 0;
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { f = b.getAttribute("data-pj-filter"); btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); apply(); }); });
+  if (q) q.addEventListener("input", apply);
+})();
+</script>
 {{ end }}

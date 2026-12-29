@@ -13,6 +13,7 @@ summary: "Mustafa is from Kabul. He came to CodeWeekend with a four-year compute
 description: "Mustafa came with a CS degree and learned more in the bootcamp than in four years of university."
 image: "/images/stories/mustafa.svg"
 image_alt: "Mustafa Mohammadi — initials avatar"
+location: "Kabul, Afghanistan"
 weight: 20
 ---
 
@@ -27,3 +28,4 @@ Mustafa came to CodeWeekend as a Computer Science graduate from a private univer
 The CodeWeekend Coding Bootcamp is structured around exactly that gap. We teach the durable abstractions — the things that don't change with the next framework — paired with hands-on projects that mirror the work graduates will do on the job. Mustafa got hired as a Junior Software Developer after the program.
 
 His story is the reason we believe a focused, mentor-led, project-driven program can outperform a multi-year degree for the specific goal of making someone a working developer.
+

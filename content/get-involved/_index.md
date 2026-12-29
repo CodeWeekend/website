@@ -22,7 +22,7 @@ hero:
 proof:
   - value: "2014"
     label: "Founded as a volunteer developer community in Kabul"
-  - value: "100+"
+  - value: "Together"
     label: "Sessions, events, and trainings since 2014"
   - value: "2019"
     label: "First coding bootcamp, launched as a free pilot"

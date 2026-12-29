@@ -1,0 +1,211 @@
+{{ define "main" }}
+{{- $p := .Params -}}
+{{- $founder := index (where site.Data.team "featured" true) 0 -}}
+{{- $others := where site.Data.team "featured" "!=" true -}}
+<div class="demo-day about-page team-page">
+  <section class="ab-hero tm-hero" aria-labelledby="team-title">
+    <div class="ab-hero__glow" aria-hidden="true"></div>
+    <div class="ab-hero__inner tm-hero__inner">
+      <div class="ab-hero__copy">
+        <div class="crumb ab-hero__crumb"><a href="{{ "/" | relURL }}">Home</a> &middot; <a href="{{ "/about/" | relURL }}">About</a> &middot; Team</div>
+        <p class="event-kicker event-kicker--light">{{ .Title }}</p>
+        <h1 id="team-title" class="ab-hero__title tm-hero__title">The people <em>behind the program.</em></h1>
+        <p class="ab-hero__lead">{{ .Description }}</p>
+        <ul class="tm-hero__facts">
+          <li><strong>{{ len site.Data.team }}</strong> people on the team today</li>
+          <li><strong>2014</strong> founded in Kabul</li>
+          <li><strong>BC, Canada</strong> registered non-profit</li>
+        </ul>
+        <div class="ab-hero__actions">
+          <a class="ab-btn ab-btn--light" href="#team-today">Meet the team <span aria-hidden="true">↓</span></a>
+          <a class="ab-btn ab-btn--ghost" href="{{ "/get-involved/mentor/" | relURL }}">Become a mentor</a>
+        </div>
+      </div>
+      {{- $t := site.Data.team -}}
+      <div class="tm-org" aria-label="How the CodeWeekend team is organized">
+        <svg class="tm-org__lines" viewBox="0 0 100 108" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="tmline" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4a68f" stop-opacity=".9"/><stop offset="1" stop-color="#9fdcf3" stop-opacity=".45"/></linearGradient></defs>
+          <path d="M50 33 C50 37 26 36 26 41" /><path d="M50 33 C50 37 74 36 74 41" />
+          <path d="M50 33 V74" />
+          <path d="M50 74 C50 77 17 76 17 79" /><path d="M50 74 C50 77 83 76 83 79" /><path d="M50 74 V79" />
+        </svg>
+        {{ range $i, $m := $t }}{{ $w := split $m.name " " }}
+        <a href="#team-today" class="tm-node tm-node--{{ $i }}{{ if eq $i 0 }} is-founder{{ else if le $i 2 }} is-lead{{ end }}">
+          <span class="tm-node__ph">{{ with $m.photo }}<img src="{{ . | relURL }}" alt="">{{ else }}{{ substr (index $w 0) 0 1 }}{{ substr (index $w (sub (len $w) 1)) 0 1 }}{{ end }}</span>
+          <strong>{{ $m.short | default (index $w 0) }}</strong>
+          <span class="tm-node__role">{{ $m.role }}</span>
+        </a>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  {{ with $founder }}
+  <section class="tm-founder" aria-labelledby="founder-name">
+    <div class="event-section">
+      <p class="event-kicker">Founder</p>
+      <article class="tm-founder__card" data-reveal>
+        <div class="tm-founder__id tm-founder__id--portrait">
+          {{ with .portrait | default .photo }}<img class="tm-founder__portrait" src="{{ . | relURL }}" alt="{{ $founder.photo_alt }}" loading="lazy" decoding="async">{{ end }}
+          <div class="tm-founder__overlay">
+            <p class="tm-founder__role">{{ .role }}</p>
+            <h2 id="founder-name">{{ .name }}</h2>
+            {{ with .location }}<p class="tm-founder__loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>{{ . }}</p>{{ end }}
+            {{ with .tags }}<ul class="tm-founder__tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+            {{ with .linkedin }}<a class="tm-founder__in" href="{{ . }}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a>{{ end }}
+          </div>
+        </div>
+        <div class="tm-founder__story">
+          <span class="tm-founder__mark" aria-hidden="true">“</span>
+          {{ range $i, $para := .about }}<p{{ if eq $i 0 }} class="tm-founder__lede"{{ end }}>{{ $para }}</p>{{ end }}
+          {{ with .quote }}
+          <figure class="tm-founder__quote">
+            <blockquote>“{{ .text }}”</blockquote>
+            <figcaption><strong>{{ .name }}</strong> · {{ .role }}</figcaption>
+          </figure>
+          {{ end }}
+        </div>
+      </article>
+
+      {{ with .journey }}
+      <div class="tm-journey" data-reveal>
+        <div class="tm-journey__head">
+          <h3 class="tm-journey__title">Jamshid's journey</h3>
+          <div class="ab-journey__nav tm-journey__nav">
+            <button type="button" class="ab-journey__btn" data-tj-prev aria-label="Earlier">←</button>
+            <button type="button" class="ab-journey__btn" data-tj-next aria-label="Later">→</button>
+          </div>
+        </div>
+        <ol class="tm-journey__list" data-tj tabindex="0" aria-label="Jamshid's journey, scroll sideways">
+          {{ range . }}
+          <li class="{{ if .highlight }}is-highlight{{ end }}">
+            <span class="tm-journey__years">{{ .years }}</span>
+            <strong>{{ .title }}</strong>
+            <span class="tm-journey__place">{{ .place }}</span>
+          </li>
+          {{ end }}
+        </ol>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  <section class="tm-team" aria-labelledby="team-today">
+    <div class="event-section">
+      <header class="event-section__header event-section__header--ink" data-reveal>
+        <div>
+          <p class="event-kicker">Our team</p>
+          <h2 id="team-today">Running CodeWeekend <em>today.</em></h2>
+        </div>
+        <p>{{ $p.team_intro }}</p>
+      </header>
+      <ul class="tm-profiles tm-cards">
+        {{ range $i, $m := $others }}{{ $w := split $m.name " " }}{{ $ini := printf "%s%s" (substr (index $w 0) 0 1) (substr (index $w (sub (len $w) 1)) 0 1) }}
+        <li class="tm-card{{ if lt $i 2 }} is-lead{{ end }}" data-reveal style="--d: {{ mul $i 90 }}ms">
+          <div class="tm-card__photo">
+            {{ with ($m.photo_portrait | default $m.photo) }}<img src="{{ . | relURL }}" alt="{{ $m.photo_alt }}" loading="lazy" decoding="async">{{ else }}<span class="tm-person__ini" aria-hidden="true">{{ $ini }}</span>{{ end }}
+            <span class="tm-card__role">{{ $m.role }}</span>
+          </div>
+          <div class="tm-card__body">
+            <h3>{{ $m.name }}</h3>
+            {{ with $m.tagline }}<p class="tm-card__tagline">{{ . }}</p>{{ end }}
+            {{ with $m.tags }}<ul class="tm-card__tags" aria-label="Focus areas">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+            <div class="tm-card__actions">
+              <button type="button" class="tm-profile__more tm-card__more" data-member="{{ $i }}" aria-haspopup="dialog">Read full bio <span aria-hidden="true">→</span></button>
+              {{ with $m.linkedin }}<a class="tm-card__in" href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $m.name }} on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>{{ end }}
+            </div>
+          </div>
+          <template id="tm-member-{{ $i }}">
+            <div class="tm-modal__head tm-mh">
+              <span class="tm-mh__photo">{{ with ($m.photo_portrait | default $m.photo) }}<img src="{{ . | relURL }}" alt="{{ $m.photo_alt }}">{{ else }}<span>{{ $ini }}</span>{{ end }}</span>
+              <div class="tm-mh__main">
+                <p class="tm-modal__role tm-mh__role">{{ $m.role }}</p>
+                <h2 id="tm-modal-name">{{ $m.name }}</h2>
+                {{ with $m.tagline }}<p class="tm-modal__tagline">{{ . }}</p>{{ end }}
+                {{ with $m.linkedin }}<a class="tm-founder__in tm-mh__in" href="{{ . }}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a>{{ end }}
+              </div>
+              {{ if or $m.tags $m.languages }}
+              <aside class="tm-mh__facts" aria-label="At a glance">
+                {{ with $m.tags }}<div><span>Focus</span><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></div>{{ end }}
+                {{ with $m.languages }}<div><span>Languages</span><p>{{ . }}</p></div>{{ end }}
+              </aside>
+              {{ end }}
+            </div>
+            <div class="tm-modal__body">
+              {{ with $m.bio }}{{ if reflect.IsSlice . }}{{ range . }}<p>{{ . }}</p>{{ end }}{{ else }}<p>{{ . }}</p>{{ end }}{{ end }}
+            </div>
+          </template>
+        </li>
+        {{ end }}
+      </ul>
+      <dialog class="tm-modal" aria-labelledby="tm-modal-name">
+        <button type="button" class="tm-modal__close" data-close aria-label="Close profile">×</button>
+        <div class="tm-modal__content"></div>
+      </dialog>
+    </div>
+  </section>
+
+  <section class="tm-board2" aria-labelledby="board-title">
+    <div class="event-section tm-board2__grid" data-reveal>
+      <div class="tm-board2__info">
+        <p class="event-kicker event-kicker--light">Governance</p>
+        <h2 id="board-title">{{ $p.board.title }}</h2>
+        <p class="tm-board2__text">{{ $p.board.text }}</p>
+        {{ with $p.board.facts }}
+        <dl class="tm-board2__facts">
+          {{ range . }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}
+        </dl>
+        {{ end }}
+      </div>
+      <ul class="tm-board2__members">
+        {{ range $p.board.members }}{{ $w := split .name " " }}
+        <li class="tm-board2__card">
+          <div class="tm-board2__photo">{{ with .photo }}<img src="{{ . | relURL }}" alt="Portrait of {{ delimit $w " " }}" loading="lazy" decoding="async">{{ else }}<span>{{ substr (index $w 0) 0 1 }}{{ substr (index $w (sub (len $w) 1)) 0 1 }}</span>{{ end }}</div>
+          <div class="tm-board2__who">
+            <span class="tm-board2__role">{{ .role }}</span>
+            <strong>{{ .name }}</strong>
+            {{ with .note }}<em>{{ . }}</em>{{ end }}
+            {{ with .linkedin }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>{{ end }}
+          </div>
+        </li>
+        {{ end }}
+      </ul>
+    </div>
+  </section>
+
+  {{ with $p.builders }}
+  <section class="tm-builders" aria-labelledby="builders-title">
+    <div class="event-section">
+      <header class="event-section__header" data-reveal>
+        <div>
+          <p class="event-kicker event-kicker--light">With thanks</p>
+          <h2 id="builders-title">{{ .title }}</h2>
+        </div>
+        <p>{{ .text }}</p>
+      </header>
+      <ul class="tm-builders__list">
+        {{ range $i, $b := .people }}{{ $w := split $b.name " " }}
+        <li data-reveal style="--d: {{ mul (mod $i 5) 70 }}ms"><span class="tm-builders__init" aria-hidden="true">{{ substr (index $w 0) 0 1 }}{{ substr (index $w (sub (len $w) 1)) 0 1 }}</span><span><strong>{{ $b.name }}</strong><em>{{ $b.role }}</em></span></li>
+        {{ end }}
+      </ul>
+      <p class="tm-builders__foot">{{ .footer | markdownify }}</p>
+    </div>
+  </section>
+  {{ end }}
+  <section class="tm-join3" aria-labelledby="tm-join-title">
+    <span class="tm-join3__brace tm-join3__brace--l" aria-hidden="true">{</span>
+    <span class="tm-join3__brace tm-join3__brace--r" aria-hidden="true">}</span>
+    <div class="event-section tm-join3__inner" data-reveal>
+      <p class="event-kicker">Join us</p>
+      <h2 id="tm-join-title">Help build <em>the next chapter.</em></h2>
+      <p class="tm-join3__lead">CodeWeekend runs on people who give their time and skills. There’s a place for you.</p>
+      <div class="tm-join3__actions">
+        <a class="tm-join3__btn tm-join3__btn--main" href="{{ "/get-involved/mentor/" | relURL }}">Become a mentor <span aria-hidden="true">→</span></a>
+        <a class="tm-join3__btn" href="{{ "/get-involved/donate/" | relURL }}">Donate <span aria-hidden="true">→</span></a>
+        <a class="tm-join3__btn" href="{{ "/get-involved/partner/" | relURL }}">Partner with us <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</div>
+{{ end }}

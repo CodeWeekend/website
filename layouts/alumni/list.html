@@ -1,37 +1,190 @@
 {{ define "main" }}
-<header class="page-header">
-  <div class="page-header__inner">
-    <div class="crumb"><a href="{{ "/" | relURL }}">Home</a> &middot; {{ .Title }}</div>
-    <h1>{{ .Title }}</h1>
-    {{ with .Description }}<p class="lead page-header__lead">{{ . }}</p>{{ end }}
-  </div>
-</header>
+{{- /* 2026 graduates come from the Demo Day list, earlier alumni from data/alumni.yaml */ -}}
+{{- $alumni := slice -}}
+{{- range site.Data.demo_day_students -}}
+  {{- $img := .image | default "/images/students-photo/placeholder.svg" -}}
+  {{- $thumb := printf "/images/students-photo/thumbs/%s.jpg" (path.BaseName $img) -}}
+  {{- if fileExists (printf "static%s" $thumb) }}{{ $img = $thumb }}{{ end -}}
+  {{- $alumni = $alumni | append (dict "name" .name "image" $img "full_image" (.image | default "") "profile" (.yankar_url | default "") "group" "2026" "cohort" "Web & AI · 2026" "project" (.project_title | default "") "role_full" (.role | default "") "location" (.location | default "") "quote" (.quote | default "") "bio" (.bio | default "") "project_title" (.project_title | default "") "project_description" (.project_description | default "") "linkedin_url" (.linkedin_url | default "") "portfolio_url" (.portfolio_url | default "") "yankar_url" (.yankar_url | default "") "demo_url" (.demo_url | default "")) -}}
+{{- end -}}
+{{- range site.Data.alumni -}}
+  {{- $alumni = $alumni | append (dict "name" .name "image" .image "full_image" .image "profile" (.profile | default "") "role" (.role | default "") "group" "earlier" "cohort" (cond (isset . "cohort_year") (printf "Bootcamp · %v" .cohort_year) "") "project" (.project_title | default "") "role_full" (.role | default "") "location" (.location | default "") "quote" (.quote | default "") "bio" (.bio | default "") "project_title" (.project_title | default "") "project_description" (.project_description | default "") "linkedin_url" (.linkedin_url | default "") "portfolio_url" (.portfolio_url | default "") "yankar_url" (.yankar_url | default .profile | default "") "demo_url" (.demo_url | default "")) -}}
+{{- end -}}
+{{- $sorted := slice -}}
+{{- range $g := slice "2026" "earlier" }}{{ range $want := slice true false }}{{ range $alumni }}{{ if and (eq .group $g) (eq (not (strings.Contains .image "placeholder")) $want) }}{{ $sorted = $sorted | append . }}{{ end }}{{ end }}{{ end }}{{ end -}}
+{{- $alumni = $sorted -}}
+<div class="demo-day alumni-page">
+  <section class="event-hero" id="top" aria-labelledby="alumni-title">
+    <div class="event-hero__inner">
+      <div class="event-hero__copy event-reveal">
+        <div class="crumb"><a href="{{ "/" | relURL }}">Home</a> &middot; {{ .Title }}</div>
+        <p class="event-kicker">CodeWeekend alumni</p>
+        <h1 id="alumni-title">CodeWeekend <span>{{ .Title }}</span></h1>
+        {{ with .Description }}<p class="event-hero__lead">{{ . }}</p>{{ end }}
 
-{{ with .Content }}
-<article class="prose alumni-intro">{{ . }}</article>
-{{ end }}
+        <div class="event-hero__actions">
+          <a class="event-button event-button--primary alumni-button--down" href="#directory">Browse the directory</a>
+          <a class="event-button event-button--quiet" href="{{ "/stories/" | relURL }}">Read their stories</a>
+        </div>
+      </div>
 
-<section class="alumni-directory" aria-labelledby="alumni-directory-title">
-  <div class="alumni-directory__inner">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">Published directory</span>
-        <h2 id="alumni-directory-title">Graduate directory</h2>
+      <div class="alumni-hero__visual event-reveal event-reveal--late" aria-hidden="true">
+        {{- /* hand-picked mix of earlier alumni and 2026 graduates with clear photos */ -}}
+        {{- $pick := slice "Mahdia Hassani" "Abdul Ghafoor Etemad" "Samira Hakimi" "Khalida Mosleh" "Zahra Ahmadi" "Murtaza Aslani" "Sana Waziry" "Abida Danish" "Maryam Hamrah" -}}
+        {{- $faces := slice -}}
+        {{- range $pick }}{{ $n := . }}{{ range where $alumni "name" $n }}{{ $faces = $faces | append . }}{{ end }}{{ end }}
+        {{- range $col := seq 0 2 }}
+        <ul class="alumni-hero__col alumni-hero__col--{{ $col }}">
+          {{- range $j := seq 0 2 }}{{ with index $faces (add (mul $col 3) $j) }}
+          <li>
+            <img src="{{ replace (.full_image | default .image | relURL) " " "%20" }}" alt="" width="240" height="300" decoding="async">
+            <span>{{ .name }}<em>{{ with .cohort }}{{ . }}{{ else }}CodeWeekend alumni{{ end }}</em></span>
+          </li>
+          {{- end }}{{ end }}
+        </ul>
+        {{- end }}
       </div>
     </div>
-    <ul class="alumni-grid">
-      {{ range site.Data.alumni }}
-      <li class="alumni-card">
-        {{ if .profile }}<a href="{{ .profile }}" rel="noopener noreferrer" aria-label="View {{ .name }}'s published profile">{{ end }}
-          <img src="{{ .image | relURL }}" alt="Portrait of {{ .name }}" loading="lazy" width="320" height="320">
-          <span class="alumni-card__body">
-            <strong>{{ .name }}</strong>
-            {{ with .role }}<span>{{ . }}</span>{{ end }}
-          </span>
-        {{ if .profile }}</a>{{ end }}
-      </li>
-      {{ end }}
-    </ul>
+  </section>
+
+  <section class="event-graduates" id="directory" aria-labelledby="alumni-directory-title">
+    <div class="event-section">
+      <header class="event-section__header event-section__header--ink">
+        <div>
+          <p class="event-kicker">Published directory</p>
+          <h2 id="alumni-directory-title">Graduate <em>directory.</em></h2>
+        </div>
+        {{ with .Content }}<div class="alumni-intro-copy">{{ . }}</div>{{ end }}
+      </header>
+
+      <div class="event-grad-search">
+        <label class="event-grad-search__label" for="gradSearch">Search graduates</label>
+        <input id="gradSearch" data-search-bound="1" class="event-grad-search__input" type="search" placeholder="Search by name, project or year" autocomplete="off" spellcheck="false" />
+        <p class="event-grad-search__status" id="gradSearchStatus" aria-live="polite"></p>
+      </div>
+      <div class="alumni-filters" role="group" aria-label="Show graduates from">
+        <button type="button" class="is-active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="2026" aria-pressed="false">Class of 2026</button>
+        <button type="button" data-filter="earlier" aria-pressed="false">Earlier cohorts</button>
+      </div>
+
+      <ul class="event-grad-grid alumni-grad-grid" id="gradGrid">
+        {{ range $i, $a := $alumni }}{{ with $a }}
+        <li class="event-grad-card" data-group="{{ .group }}" data-grad-search="{{ .name }} {{ .role }} {{ .cohort }} {{ .project }}">
+          {{ if .bio }}<button type="button" class="event-grad-card__hit" data-grad-open="{{ $i }}" aria-label="View profile for {{ .name }}">{{ else if .profile }}<a class="event-grad-card__hit" href="{{ .profile }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ .name }}'s published profile (opens in a new tab)">{{ else }}<div class="event-grad-card__hit alumni-card--static">{{ end }}
+            <span class="event-grad-card__media">
+              {{ if strings.Contains .image "placeholder" }}{{ $w := split .name " " }}<span class="alumni-initials" aria-hidden="true">{{ substr (index $w 0) 0 1 }}{{ substr (index $w (sub (len $w) 1)) 0 1 }}</span>{{ else }}<img src="{{ replace (.image | relURL) " " "%20" }}" alt="Portrait of {{ .name }}" loading="lazy" decoding="async" width="320" height="320">{{ end }}
+            </span>
+            <span class="event-grad-card__body">
+              <span class="event-grad-card__name">{{ .name }}</span>
+              {{ with .cohort }}<span class="event-grad-card__project">{{ . }}</span>{{ end }}
+              {{ with .project }}<span class="event-grad-card__project-desc">Built {{ . }}</span>{{ end }}
+              {{ if and .role (not .cohort) }}<span class="event-grad-card__project">{{ .role }}</span>{{ end }}
+              {{ if or .bio .profile }}<span class="event-grad-card__cta">View profile</span>{{ end }}
+            </span>
+          {{ if .bio }}</button>{{ else if .profile }}</a>{{ else }}</div>{{ end }}
+        </li>
+        {{ end }}{{ end }}
+      </ul>
+      <p class="event-grad-empty" id="gradSearchEmpty" hidden>No graduates match your search.</p>
+      <script>
+        (function () {
+          var input = document.getElementById('gradSearch');
+          var grid = document.getElementById('gradGrid');
+          var empty = document.getElementById('gradSearchEmpty');
+          var status = document.getElementById('gradSearchStatus');
+          if (!input || !grid) return;
+          var cards = Array.prototype.slice.call(grid.querySelectorAll('[data-grad-search]'));
+          var buttons = Array.prototype.slice.call(document.querySelectorAll('.alumni-filters button'));
+          var group = 'all';
+          function normalize(v) { return String(v || '').toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').replace(/\s+/g, ' ').trim(); }
+          function apply() {
+            var q = normalize(input.value), tokens = q ? q.split(' ') : [], visible = 0;
+            cards.forEach(function (card) {
+              var hay = normalize(card.getAttribute('data-grad-search'));
+              var match = (group === 'all' || card.getAttribute('data-group') === group) && tokens.every(function (t) { return hay.indexOf(t) !== -1; });
+              card.hidden = !match; if (match) visible += 1;
+            });
+            empty.hidden = visible !== 0;
+            status.textContent = !q ? '' : (visible === 0 ? 'No matches' : (visible === 1 ? '1 match' : visible + ' matches'));
+          }
+          buttons.forEach(function (b) {
+            b.addEventListener('click', function () {
+              group = b.getAttribute('data-filter');
+              buttons.forEach(function (x) { var on = x === b; x.classList.toggle('is-active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+              apply();
+            });
+          });
+          input.addEventListener('input', apply);
+          input.addEventListener('search', apply);
+        })();
+      </script>
+    </div>
+  </section>
+
+  <div
+    class="grad-viewer"
+    id="gradViewer"
+    hidden
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="gradViewerName"
+  >
+    <div class="grad-viewer__scrim" data-grad-close tabindex="-1"></div>
+    <div class="grad-viewer__dialog">
+      <button type="button" class="grad-viewer__close" data-grad-close aria-label="Close profile">
+        <span aria-hidden="true">&times;</span>
+      </button>
+
+      <div class="grad-viewer__scroll">
+        <div class="grad-viewer__header">
+          <div class="grad-viewer__photo">
+            <img id="gradViewerImg" src="" alt="" draggable="false" />
+          </div>
+          <div class="grad-viewer__intro">
+            <h2 id="gradViewerName"></h2>
+            <p class="grad-viewer__role" id="gradViewerRole"></p>
+            <p class="grad-viewer__location" id="gradViewerLocation"></p>
+            <div class="grad-viewer__links" id="gradViewerLinks" aria-label="Professional links"></div>
+            <blockquote class="grad-viewer__quote" id="gradViewerQuote" hidden></blockquote>
+          </div>
+        </div>
+
+        <div class="grad-viewer__body">
+          <div class="grad-viewer__block" id="gradViewerBioBlock" hidden>
+            <div id="gradViewerBio"></div>
+          </div>
+          <div class="grad-viewer__block grad-viewer__project" id="gradViewerProjectBlock" hidden>
+            <span class="grad-viewer__label">Project</span>
+            <h3 id="gradViewerProjectTitle"></h3>
+            <div class="grad-viewer__demo-slot" id="gradViewerDemo" hidden></div>
+            <p id="gradViewerProjectDesc"></p>
+          </div>
+        </div>
+      </div>
+      <div class="grad-viewer__fade" aria-hidden="true"></div>
+    </div>
   </div>
-</section>
+
+{{ $profiles := slice }}
+{{ range $alumni }}
+  {{ $profiles = $profiles | append (dict "name" .name "role" .role_full "location" .location "quote" .quote "bio" .bio "project_title" .project_title "project_description" .project_description "image" .full_image "profile_complete" (ne .bio "") "linkedin_url" .linkedin_url "portfolio_url" .portfolio_url "yankar_url" .yankar_url "demo_url" .demo_url "demo_ready" (ne .demo_url "")) }}
+{{ end }}
+<script>
+  window.DEMO_DAY_PROFILES = {{ $profiles | jsonify | safeJS }};
+  window.DEMO_DAY_DEMOS_LIVE = true;
+  window.DEMO_DAY_UNLOCK_DATE = "2026-08-27";
+</script>
+
+  <section class="event-rsvp" aria-labelledby="alumni-cta-title">
+    <div class="event-rsvp__inner">
+      <p class="event-kicker event-kicker--light">Work with our graduates</p>
+      <h2 id="alumni-cta-title">Looking for <em>junior talent?</em></h2>
+      <p>Talk to us about hiring CodeWeekend graduates for junior roles, internships, or project work, or read their success stories.</p>
+      <a class="event-button event-button--white" href="{{ "/get-involved/hire/" | relURL }}">Hire a graduate</a>
+      <span><a href="{{ "/stories/" | relURL }}" style="color:inherit">Read graduate success stories</a></span>
+    </div>
+  </section>
+</div>
 {{ end }}
