@@ -1,0 +1,237 @@
+{{ define "main" }}
+{{- $p := .Params -}}
+{{- $present := site.Data.team -}}
+{{- $all := slice -}}{{ range $p.groups }}{{ range .people }}{{ $all = $all | append . }}{{ end }}{{ end -}}
+{{- $names := slice -}}{{ range $all }}{{ $names = $names | append .name }}{{ end -}}
+{{- $quotes := slice -}}{{ range site.Data.testimonials }}{{ if in $names .name }}{{ $quotes = $quotes | append . }}{{ end }}{{ end -}}
+
+<header class="cm2-hero">
+  <span class="im2-hero__glow" aria-hidden="true"></span>
+  <div class="cm2-hero__inner">
+    <div class="cm2-hero__text">
+      <div class="crumb"><a href="{{ "/" | relURL }}">Home</a> &middot; Community</div>
+      <div class="eyebrow dark">Past &amp; present community</div>
+      <h1>Built by people who <em>showed up for Afghan learners.</em></h1>
+      <p class="cm2-hero__lead">{{ $p.intro }}</p>
+      <div class="im-hero__ctas">
+        <a class="btn gi-btn" href="{{ "/get-involved/mentor/" | relURL }}">Become a mentor</a>
+        <a class="btn gi-btn--outline" href="#people">Meet everyone</a>
+      </div>
+      <dl class="cm2-hero__stats">
+        <div><dt data-cm-count="{{ len $present }}">{{ len $present }}</dt><dd>on the team today</dd></div>
+        <div><dt data-cm-count="{{ len $all }}">{{ len $all }}</dt><dd>instructors &amp; mentors over the years</dd></div>
+        <div><dt>2014</dt><dd>building together since</dd></div>
+      </dl>
+    </div>
+    <div class="cm2-team cm3-team" aria-label="The team today">
+      <div class="cm3-team__head">
+        <span class="cm2-team__label">The team today</span>
+        <a href="{{ "/about/team/" | relURL }}">Meet the team <span aria-hidden="true">→</span></a>
+      </div>
+      <ul>
+        {{ range $i, $m := $present }}
+        <li class="cm3-member{{ if eq $i 0 }} is-founder{{ else if le $i 2 }} is-lead{{ end }}">
+          <a href="{{ "/about/team/" | relURL }}">
+            <span class="cm3-member__ph">{{ with ($m.photo_portrait | default $m.photo) }}<img src="{{ . | relURL }}" alt="" loading="lazy" decoding="async">{{ end }}</span>
+            <span class="cm3-member__info"><strong>{{ $m.name }}</strong><span>{{ $m.role }}</span></span>
+          </a>
+        </li>
+        {{ end }}
+      </ul>
+    </div>
+  </div>
+</header>
+
+<section class="cm3-loop" aria-labelledby="cm3-loop-title">
+  <div class="pg2-wrap cm3-loop__inner">
+    <div class="cm3-loop__ring" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs><linearGradient id="cm3g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e76f51"/><stop offset="1" stop-color="#f2b84b"/></linearGradient></defs>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="#e9e1d4" stroke-width="2"/>
+        <circle class="cm3-loop__arc" cx="200" cy="200" r="150" fill="none" stroke="url(#cm3g)" stroke-width="4" stroke-linecap="round" pathLength="100"/>
+        <g class="cm3-loop__orbit"><circle cx="200" cy="50" r="9" fill="#e76f51"/><circle cx="200" cy="50" r="18" fill="#e76f51" opacity=".2"/></g>
+      </svg>
+      <span class="cm3-node cm3-node--0">01</span><span class="cm3-node cm3-node--1">02</span><span class="cm3-node cm3-node--2">03</span><span class="cm3-node cm3-node--3">04</span>
+      <div class="cm3-loop__center"><strong>The CodeWeekend</strong><em>loop</em></div>
+    </div>
+    <div>
+      <div class="eyebrow alt">How this community grows</div>
+      <h2 id="cm3-loop-title">Every learner can become <em>the next mentor.</em></h2>
+      <ol class="cm3-steps">
+        <li class="cm3-step is-on"><b>01</b><div><strong>Learn</strong><span>Live classes taught by working developers.</span></div></li>
+        <li class="cm3-step"><b>02</b><div><strong>Build</strong><span>A real project, presented on Demo Day.</span></div></li>
+        <li class="cm3-step"><b>03</b><div><strong>Graduate</strong><span>Step into work, freelancing and further study.</span></div></li>
+        <li class="cm3-step"><b>04</b><div><strong>Give back</strong><span>Return as mentors, speakers and team members.</span></div></li>
+      </ol>
+      <p class="cm3-loop__proof"><img src="{{ "/images/alumni/circle-cropped-4.webp" | relURL }}" alt="" width="44" height="44"><span><strong>Mustafa Mohammadi</strong> graduated from CodeWeekend and came back as a mentor.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="cm2-credits" id="people" aria-labelledby="cm2-credits-title">
+  <div class="pg2-wrap">
+    <div class="cm2-credits__head">
+      <div>
+        <div class="eyebrow alt">Over the years</div>
+        <h2 id="cm2-credits-title">The people who <em>made it happen.</em></h2>
+        <p class="cm3-note">Past instructors and mentors may not hold a role with CodeWeekend today.</p>
+      </div>
+      <div class="pj-filters" role="group" aria-label="Filter people">
+        <button type="button" class="pj-filter" aria-pressed="true" data-cm-filter="all">Everyone <small>{{ len $all }}</small></button>
+        {{ range $p.groups }}<button type="button" class="pj-filter" aria-pressed="false" data-cm-filter="{{ .key }}">{{ .title }} <small>{{ len .people }}</small></button>{{ end }}
+      </div>
+    </div>
+    <ul class="cm3-cards">
+      {{ $n := 0 }}
+      {{ range $g, $grp := $p.groups }}
+      <li class="cm4-divider" data-cm="{{ $grp.key }}"><span>{{ $grp.title }}</span><i>{{ len $grp.people }} people</i></li>
+      {{ range $i, $x := $grp.people }}
+      {{- $parts := split $x.name " " -}}
+      <li class="cm3-card cm4-card cm3-t{{ mod $n 5 }}" data-cm="{{ $grp.key }}" style="--d:{{ mul $n 60 }}ms">
+        <span class="cm4-card__av">{{ if $x.photo }}<img src="{{ $x.photo | relURL }}" alt="" loading="lazy">{{ else }}{{ substr (index $parts 0) 0 1 }}{{ substr (index $parts (sub (len $parts) 1)) 0 1 }}{{ end }}</span>
+        <div class="cm4-card__body">
+          <strong>{{ $x.name }}</strong>
+          <span>{{ $x.role }}</span>
+        </div>
+        <span class="cm4-card__type{{ if $x.graduate }} is-grad{{ end }}">{{ if eq $grp.key "instructors" }}Instructor{{ else }}Mentor{{ end }}{{ if $x.graduate }} · Graduate{{ end }}</span>
+      </li>
+      {{ $n = add $n 1 }}
+      {{ end }}
+      {{ end }}
+    </ul>
+  </div>
+</section>
+
+{{ with $quotes }}
+<section class="cm2-voice" aria-labelledby="cm2-voice-title">
+  <div class="pg2-wrap cm2-voice__inner">
+    <div class="eyebrow dark">In their words</div>
+    <h2 id="cm2-voice-title" class="visually-hidden">What our community says</h2>
+    <div class="cm2-voice__stage">
+      {{ range $i, $q := . }}
+      <figure class="cm2-quote" id="cm2-q{{ $i }}" role="tabpanel" aria-labelledby="cm2-t{{ $i }}"{{ if ne $i 0 }} hidden{{ end }}>
+        <blockquote><p>{{ $q.quote }}</p></blockquote>
+      </figure>
+      {{ end }}
+    </div>
+    <div class="cm2-voice__who" role="tablist" aria-label="Choose a voice">
+      {{ range $i, $q := . }}
+      {{- $parts := split $q.name " " -}}
+      <button type="button" role="tab" id="cm2-t{{ $i }}" aria-controls="cm2-q{{ $i }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" class="cm2-voice__btn">
+        <i class="cm-c{{ add $i 1 }}" aria-hidden="true">{{ substr (index $parts 0) 0 1 }}{{ substr (index $parts (sub (len $parts) 1)) 0 1 }}</i>
+        <span><strong>{{ $q.name }}</strong>{{ with $q.location }}{{ . }}{{ end }}</span>
+      </button>
+      {{ end }}
+    </div>
+    <div class="cm2-voice__bar" aria-hidden="true"><span></span></div>
+  </div>
+</section>
+{{ end }}
+
+{{ with $p.mentors_2025 }}
+<section class="cm2-women" aria-labelledby="cm2-women-title">
+  <div class="pg2-wrap cm2-women__inner">
+    <div class="cm3-map" aria-hidden="true">
+      <svg viewBox="0 0 520 360">
+        <path d="M10 300 Q260 180 510 300" fill="none" stroke="#f3d2c5" stroke-width="1.5" stroke-dasharray="3 6"/>
+        {{ range $k, $pt := slice "40,90" "120,40" "430,60" "490,150" "70,200" "460,250" }}{{ $xy := split $pt "," }}
+        <path class="cm3-map__arc" style="--k:{{ $k }}" d="M{{ index $xy 0 }} {{ index $xy 1 }} Q{{ div (add (int (index $xy 0)) 260) 2 }} {{ sub (int (index $xy 1)) 60 }} 260 235" fill="none" stroke="#e76f51" stroke-width="2" pathLength="100"/>
+        <circle cx="{{ index $xy 0 }}" cy="{{ index $xy 1 }}" r="6" fill="#fff" stroke="#e76f51" stroke-width="3"/>
+        {{ end }}
+        <circle class="cm3-map__pulse" cx="260" cy="235" r="14" fill="#e76f51"/>
+        <circle cx="260" cy="235" r="11" fill="#e76f51"/>
+        <text x="260" y="285" text-anchor="middle">Afghanistan</text>
+        <text x="260" y="24" text-anchor="middle" class="cm3-map__muted">and mentors from abroad</text>
+      </svg>
+    </div>
+    <div>
+      <div class="eyebrow alt">2025 &amp; 2026 guest mentors</div>
+      <h2 id="cm2-women-title">Women mentoring <em>women.</em></h2>
+      <p>{{ . }}</p>
+      <a class="btn gi-btn" href="{{ "/get-involved/mentor/" | relURL }}">Mentor the next cohort</a>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+<section class="cm5-thanks" aria-labelledby="cm5-thanks-title">
+  <span class="cm5-blob cm5-blob--1" aria-hidden="true"></span><span class="cm5-blob cm5-blob--2" aria-hidden="true"></span>
+  {{ $everyone := slice }}{{ range $present }}{{ $everyone = $everyone | append . }}{{ end }}{{ range $all }}{{ $everyone = $everyone | append . }}{{ end }}
+  <div class="pg2-wrap cm5-thanks__inner">
+    <div class="cm5-thanks__intro">
+      <div class="eyebrow alt">With gratitude</div>
+      <h2 id="cm5-thanks-title" class="cm5-word" aria-label="Thank you">
+        <span class="is-on" lang="en">Thank you.</span>
+        <span lang="fa-AF" dir="rtl" aria-hidden="true">تشکر.</span>
+        <span lang="ps" dir="rtl" aria-hidden="true">مننه.</span>
+      </h2>
+      <p>Every class, mentoring session and Demo Day happened because these people gave their time, skills and belief.</p>
+      <div class="cm5-stack" aria-label="{{ len $everyone }} people">
+        <ul aria-hidden="true">
+          {{ range $i, $x := first 7 $everyone }}{{ $parts := split $x.name " " }}
+          <li class="cm3-t{{ mod $i 5 }}">{{ with ($x.photo | default "") }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ else }}{{ substr (index $parts 0) 0 1 }}{{ substr (index $parts (sub (len $parts) 1)) 0 1 }}{{ end }}</li>
+          {{ end }}
+          <li class="cm5-stack__more">+{{ sub (len $everyone) 7 }}</li>
+        </ul>
+        <span><strong>{{ len $everyone }} people</strong> and counting</span>
+      </div>
+    </div>
+    <div class="cm5-bento">
+      <article class="cm5-tile cm5-tile--team">
+        <header><span>The team today</span><b>{{ len $present }}</b></header>
+        <ul>{{ range $present }}<li>{{ .name }}</li>{{ end }}</ul>
+      </article>
+      {{ range $p.groups }}
+      <article class="cm5-tile">
+        <header><span>{{ .title }}</span><b>{{ len .people }}</b></header>
+        <ul>{{ range .people }}<li>{{ .name }}</li>{{ end }}{{ if eq .key "mentors" }}<li class="cm5-guest"><a href="#cm2-women-title">+ Women guest mentors, 2025 &amp; 2026</a></li>{{ end }}</ul>
+        {{ if eq .key "mentors" }}<p class="cm5-tile__note">With special thanks to the women professionals from Afghanistan and abroad who joined our Web &amp; AI cohorts as guest mentors and shared their journeys.</p>{{ end }}
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="gi-closing">
+  <div class="gi-closing__inner">
+    <h2>Add your name <em>to this page.</em></h2>
+    <p class="lead">Volunteer as a mentor, or contact CodeWeekend to confirm a current role.</p>
+    <div class="gi-closing__ctas">
+      <a class="btn gi-btn" href="{{ "/get-involved/mentor/" | relURL }}">Volunteer as a mentor</a>
+      <a class="btn gi-btn--outline" href="{{ "/contact/" | relURL }}">Contact CodeWeekend</a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var btns = [].slice.call(document.querySelectorAll("[data-cm-filter]")), cards = [].slice.call(document.querySelectorAll(".cm3-cards > li"));
+  btns.forEach(function (b) { b.addEventListener("click", function () {
+    var f = b.getAttribute("data-cm-filter"), k = 0;
+    btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+    cards.forEach(function (c) { var on = f === "all" || c.getAttribute("data-cm") === f; c.hidden = !on; if (on) { c.style.setProperty("--d", (k++ * 50) + "ms"); c.classList.remove("is-pop"); void c.offsetWidth; c.classList.add("is-pop"); } });
+  }); });
+  var tabs = [].slice.call(document.querySelectorAll(".cm2-voice__btn")), i = 0, timer, bar = document.querySelector(".cm2-voice__bar span");
+  function show(n, user) {
+    i = (n + tabs.length) % tabs.length;
+    tabs.forEach(function (t, k) { var on = k === i; t.setAttribute("aria-selected", on); var p = document.getElementById(t.getAttribute("aria-controls")); p.hidden = !on; if (on) { p.classList.remove("is-in"); void p.offsetWidth; p.classList.add("is-in"); } });
+    if (bar) { bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = user ? "none" : ""; }
+    if (user) clearInterval(timer);
+  }
+  tabs.forEach(function (t, k) { t.addEventListener("click", function () { show(k, true); }); });
+  if (tabs.length > 1 && !reduce) timer = setInterval(function () { show(i + 1); }, 7000);
+  var steps = [].slice.call(document.querySelectorAll(".cm3-step")), ring = document.querySelector(".cm3-loop__ring"), s = 0;
+  function step(n) { s = n % steps.length; steps.forEach(function (x, k) { x.classList.toggle("is-on", k === s); }); if (ring) ring.setAttribute("data-step", s); }
+  steps.forEach(function (x, k) { x.addEventListener("mouseenter", function () { step(k); }); });
+  if (!reduce && steps.length) setInterval(function () { step(s + 1); }, 2600);
+  var words = [].slice.call(document.querySelectorAll(".cm5-word span")), w = 0;
+  if (!reduce && words.length > 1) setInterval(function () { words[w].classList.remove("is-on"); w = (w + 1) % words.length; words[w].classList.add("is-on"); }, 2400);
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) { es.forEach(function (e) {
+    if (!e.isIntersecting) return; var el = e.target; el.classList.add("is-in"); io.unobserve(el);
+    if (el.hasAttribute("data-cm-count") && !reduce) { var t = +el.getAttribute("data-cm-count"), c = 0, h = setInterval(function () { c++; el.textContent = c; if (c >= t) clearInterval(h); }, 900 / t); }
+  }); }, { threshold: .2 }) : null;
+  [].slice.call(document.querySelectorAll(".cm3-loop, .cm3-cards, .cm2-women, [data-cm-count]")).forEach(function (el) { if (io) io.observe(el); else el.classList.add("is-in"); });
+})();
+</script>
+{{ end }}

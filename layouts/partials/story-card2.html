@@ -1,0 +1,13 @@
+{{- $role := .Params.role_now -}}{{ with .Params.employer }}{{ if ne . "Industry" }}{{ $role = printf "%s · %s" $role . }}{{ end }}{{ end -}}
+<article class="sx-card">
+  <a href="{{ .RelPermalink }}">
+    {{ partial "story-portrait.html" . }}
+    <div class="sx-card__body">
+      <span class="sx-card__tag">{{ .Params.cohort | default .Params.program }}</span>
+      <h3>{{ .Title }}</h3>
+      {{ with .Params.quote }}<p class="sx-card__quote">“{{ . | plainify }}”</p>{{ end }}
+      <p class="sx-card__who"><strong>{{ .Params.student_name }}</strong>{{ $role }}</p>
+      <span class="sx-card__more">Read the story <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>

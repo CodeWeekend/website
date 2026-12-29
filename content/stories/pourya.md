@@ -13,6 +13,7 @@ summary: "Pourya is from Kabul. He graduated from the CodeWeekend Coding Bootcam
 description: "Pourya graduated from the CodeWeekend Coding Bootcamp and was hired as a Junior UI/UX Designer."
 image: "/images/stories/pourya.svg"
 image_alt: "Pourya Amire — initials avatar"
+location: "Kabul, Afghanistan"
 weight: 10
 ---
 
@@ -25,3 +26,4 @@ weight: 10
 Pourya joined CodeWeekend as someone wanting to break into the industry. Through the bootcamp, he developed both the technical skills and the portfolio he needed to land a role as a Junior UI/UX Designer immediately after graduation.
 
 His story is part of why we keep doing this. Every cohort is built around the goal of getting graduates into real developer and design roles — and Pourya is one of many graduates who made it happen.
+

@@ -1,0 +1,138 @@
+{{ define "main" }}
+{{- $p := .Params -}}
+{{- $mail := printf "mailto:%s?subject=%s" $p.contact_email ($p.mail_subject | urlquery) -}}
+{{- $form := $p.apply_form_url -}}
+{{- $go := $mail -}}{{ with $form }}{{ $go = . }}{{ end }}
+{{- $ext := cond (ne $form "") ` target="_blank" rel="noopener"` "" -}}
+
+<header class="gi-hero">
+  <div class="gi-hero__inner">
+    <div class="gi-hero__text">
+      <div class="crumb"><a href="{{ "/" | relURL }}">Home</a> &middot; <a href="{{ "/get-involved/" | relURL }}">Get Involved</a> &middot; {{ .Title }}</div>
+      {{ with $p.hero }}
+      <div class="eyebrow alt">{{ .eyebrow }}</div>
+      <h1>{{ .title | safeHTML }}</h1>
+      {{ end }}
+      <p class="lead">{{ .Description }}</p>
+      <div class="gi-hero__ctas">
+        <a class="btn btn--primary gi-btn" href="{{ $go }}"{{ $ext | safeHTMLAttr }}>Register your interest</a>
+        <a class="btn btn--secondary" href="#programs">See the programs</a>
+      </div>
+      <div class="hero__trust">
+        <span><strong>$0</strong> tuition for admitted learners</span>
+        <span aria-hidden="true">·</span>
+        <span><strong>Live</strong> online</span>
+      </div>
+    </div>
+    <figure class="mt-scene ap-scene" aria-label="Illustration of a short registration form for a future cohort, with a card showing that applications open soon">
+      <div class="mt-win ap-mail ap-form">
+        <div class="mt-win__bar">
+          <span class="mt-win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="mt-win__title">Register your interest</span>
+        </div>
+        <div class="ap-form__body" aria-hidden="true">
+          <div class="ap-field" style="--d:0"><label>Full name</label><span class="ap-input">Mariam A.</span></div>
+          <div class="ap-field ap-field--half" style="--d:1"><label>Location</label><span class="ap-input">Herat</span></div>
+          <div class="ap-field ap-field--half" style="--d:2"><label>Program</label><span class="ap-input ap-input--select">Web &amp; AI</span></div>
+          <div class="ap-field" style="--d:3"><label>Experience so far</label><span class="ap-pills"><i>New to coding</i><i class="on">Some basics</i><i>Building projects</i></span></div>
+          <div class="ap-field" style="--d:4"><label>Support needed</label><span class="ap-pills"><i class="on">Laptop</i><i class="on">Internet</i><i>None</i></span></div>
+        </div>
+        <div class="ap-mail__foot"><span class="ap-mail__send">Submit <span aria-hidden="true">➤</span></span></div>
+      </div>
+      <div class="ap-status">
+        <span class="mt-track__label">Next cohort</span>
+        <strong>Opening soon</strong>
+        <ol aria-hidden="true">
+          <li class="now">Register interest</li>
+          <li>Details published</li>
+          <li>Apply</li>
+        </ol>
+      </div>
+      <div class="ap-free"><strong>$0</strong><span>tuition</span></div>
+    </figure>
+  </div>
+</header>
+
+{{ with $p.status }}
+<section class="gi-section gi-section--warm">
+  <div class="gi-inner mt-note__inner">
+    <div class="mt-note__head">
+      <div class="eyebrow alt">{{ .eyebrow }}</div>
+      <h2>{{ .title | safeHTML }}</h2>
+    </div>
+    <div class="mt-note__body">
+      <p>{{ .text }}</p>
+      <p class="ap-published__label">Published before applications open</p>
+      <ul class="ap-published">{{ range .published }}<li>{{ . }}</li>{{ end }}</ul>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ with $p.include }}
+<section class="gi-section gi-section--dark">
+  <div class="gi-inner">
+    <div class="section-header">
+      <div class="eyebrow dark">{{ .eyebrow }}</div>
+      <h2>{{ .title | safeHTML }}</h2>
+      <p class="lead">{{ .lead }}</p>
+    </div>
+    <ol class="ap-include">
+      {{ range $i, $it := .items }}
+      <li>
+        <span class="ap-include__num">0{{ add $i 1 }}</span>
+        <span class="gi-icon" aria-hidden="true">{{ partial "gi-icon.html" $it.icon }}</span>
+        <p>{{ $it.text }}</p>
+      </li>
+      {{ end }}
+    </ol>
+    {{ with $p.privacy }}
+    <aside class="ap-privacy">
+      <span class="gi-icon" aria-hidden="true">{{ partial "gi-icon.html" "shield" }}</span>
+      <div><h3>{{ .title }}</h3><p>{{ .text }}</p></div>
+    </aside>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ with $p.programs }}
+<section class="gi-section" id="programs">
+  <div class="gi-inner">
+    <div class="section-header">
+      <div class="eyebrow">{{ .eyebrow }}</div>
+      <h2>{{ .title | safeHTML }}</h2>
+      <p class="lead">{{ .lead }}</p>
+    </div>
+    <ul class="ap-programs">
+      {{ range $i, $path := .pages }}
+      {{ with site.GetPage $path }}
+      <li class="ap-programs__card ap-programs__card--{{ $i }}">
+        <a href="{{ .RelPermalink }}">
+          <span class="ap-programs__meta">{{ with .Params.duration }}{{ . }}{{ end }}{{ with .Params.status_label }} · {{ . }}{{ end }}</span>
+          <h3>{{ .Title }}</h3>
+          <p>{{ .Description }}</p>
+          <span class="ap-programs__more">Read about the program <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+      {{ end }}
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}
+
+{{ with $p.closing }}
+<section class="gi-closing">
+  <div class="gi-closing__inner">
+    <h2>{{ .title | safeHTML }}</h2>
+    <p class="lead">{{ .text }}</p>
+    <div class="gi-closing__ctas">
+      <a class="btn gi-btn" href="{{ $go }}"{{ $ext | safeHTMLAttr }}>Open the form</a>
+      <a class="btn gi-btn--outline" href="{{ "/alumni/" | relURL }}">Meet our alumni</a>
+    </div>
+    <p class="gi-closing__more">Questions? Email <a href="mailto:{{ $p.contact_email }}">{{ $p.contact_email }}</a></p>
+  </div>
+</section>
+{{ end }}
+{{ end }}

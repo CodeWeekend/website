@@ -190,7 +190,7 @@
     For this project, I designed and developed the frontend application using React.js and Tailwind CSS. I built responsive user interfaces, implemented document upload and management features, integrated Supabase for backend services and storage, and connected AI services to deliver intelligent responses based on business documents.
     
     Technologies: React.js, Tailwind CSS, Supabase, PostgreSQL, pgvector, PDF Processing, REST APIs, AI Integration, GitHub, Vercel
-  image: "/images/students-photo/Farzana Ebrahimi.png"
+  image: "/images/students-photo/Farzana Ebrahimi.jpg"
   profile_complete: true
   linkedin_url: "https://www.linkedin.com/in/farzana-e-134367215/"
   portfolio_url: "https://developer-portfolio-part2.vercel.app/"
@@ -367,7 +367,7 @@
   project_description: |
     SmartCloset is a web-based smart wardrobe application designed to help users organize their clothing items and create suitable outfit combinations. The application provides a digital wardrobe environment where users can manage their clothes and receive outfit suggestions based on available clothing items and weather conditions.
     The main purpose of SmartCloset is to simplify outfit selection and provide a more organized and personalized wardrobe management experience.
-  image: "/images/students-photo/placeholder.svg"
+  image: "/images/stories/2026/maryam-moostamandy.webp"
   profile_complete: true
   linkedin_url: "https://www.linkedin.com/in/maryam-moostamandy-a6ba90408"
   portfolio_url: ""
@@ -396,7 +396,7 @@
   yankar_url: "https://yagankar.com/profiles/NYousofzada"
   demo_url: "https://my-library-app1.vercel.app/"
 
-- name: Rahimah ANsari
+- name: Rahimah Ansari
   role: "Frontend Web Developer | React & JavaScript Enthusiast | Passionate About Building User-Centered Web Applications"
   location: "Herat, Afghanistan"
   quote: "Small consistent steps lead to remarkable results"
@@ -415,7 +415,7 @@
   yankar_url: "https://yagankar.com/profiles/Rahimah_Ansari"
   demo_url: "https://catchy-reminders.pages.dev/"
 
-- name: Roqia stanikzai
+- name: Roqia Stanikzai
   role: "Aspiring Frontend web developer, React and JavaScript learner and code weekend participant"
   location: "Kabul, Afghanistan"
   quote: |
@@ -450,7 +450,7 @@
   linkedin_url: "https://www.linkedin.com/in/samira-hakimi-342228289"
   portfolio_url: "https://samira-portfolio-react.netlify.app/"
   yankar_url: "https://yagankar.com/profiles/Samira_Hakimi"
-  demo_url: "https://meetmind-assistant-ai.netlify.app/"
+  demo_url: "https://meet-mind-ai-assistant.vercel.app/"
 
 - name: Sana Waziry
   role: "Web Developer | React & JavaScript Specialist"
@@ -528,7 +528,7 @@
   project_title: "Freela"
   project_description: |
     AI freelance assistant that generates proposals and matches freelancers with suitable projects
-  image: "/images/students-photo/Zahra Ahmadi.png"
+  image: "/images/students-photo/Zahra Ahmadi.jpg"
   profile_complete: true
   linkedin_url: "https://www.linkedin.com/in/zahra-ahmadi-7183431a5?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
   portfolio_url: "https://react-portfolio-part3-poox.vercel.app/"
@@ -549,7 +549,7 @@
     AidLink is an AI-powered web platform designed to help individuals quickly find NGOs, humanitarian organizations, and essential support services based on their needs and location. The platform simplifies access to reliable information by using AI recommendations and an intuitive user interface. Its goal is to bridge the gap between vulnerable communities and organizations that provide healthcare, education, legal aid, food assistance, shelter, and other essential services.
   image: "/images/students-photo/Zarara Kazimi.jpg"
   profile_complete: true
-  linkedin_url: ""
-  portfolio_url: ""
-  yankar_url: ""
+  linkedin_url: "https://www.linkedin.com/in/zarara-kazimi-4aa513411"
+  portfolio_url: "https://portfolio-part4.netlify.app/"
+  yankar_url: "https://yagankar.com/profiles/ZararaKazimi"
   demo_url: "https://tourmaline-mooncake-fbb62a.netlify.app/"

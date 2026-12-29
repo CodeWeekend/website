@@ -12,7 +12,7 @@ hero:
   title: "She’s ready to learn. <em>Help remove what stands in the way.</em>"
   lead: "CodeWeekend runs free, live coding bootcamps for Afghan learners, with a focus on women and girls. Your gift pays for the practical things that decide whether a student can take part: a seat, a laptop, and an internet connection that holds through a live class."
   quote: "Every girl deserves the right to learn and dream."
-  tag_value: "100+"
+  tag_value: "Together"
   tag_label: "sessions, events, and trainings since 2014"
 
 barriers:
@@ -50,7 +50,7 @@ outcomes:
     - year: "2026"
       value: "25"
       label: "graduates"
-      text: "50 women and girls were selected; 20 graduates presented their own apps at Demo Day."
+      text: "50 women and girls were selected and 25 graduated. 20 of them presented their own apps live at Demo Day."
   note: "We report applications, admissions, and graduations separately and never present one as another."
   link_text: "See our full impact record"
   link: "/impact/"

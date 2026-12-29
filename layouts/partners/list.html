@@ -1,0 +1,184 @@
+{{ define "main" }}
+{{- $p := .Params -}}
+<header class="gi-hero pt-hero">
+  <div class="gi-hero__inner">
+    <div class="gi-hero__text">
+      <div class="crumb"><a href="{{ "/" | relURL }}">Home</a> &middot; Partners</div>
+      <div class="eyebrow alt">Partners &amp; supporters</div>
+      <h1>Doors we opened <em>together.</em></h1>
+      <p class="lead">{{ .Description }}</p>
+      <div class="gi-hero__ctas">
+        <a class="btn btn--primary gi-btn" href="{{ "/get-involved/partner/" | relURL }}">Partner with CodeWeekend</a>
+        <a class="btn btn--secondary" href="#partners">Meet our partners</a>
+      </div>
+    </div>
+    <div class="pt-orbit" aria-hidden="true">
+      <svg class="pt-orbit__lines" viewBox="0 0 400 400" preserveAspectRatio="none">
+        <circle cx="200" cy="200" r="150" />
+        <circle cx="200" cy="200" r="95" />
+      </svg>
+      <span class="pt-orbit__core"><b>{ }</b><small>CodeWeekend</small></span>
+      {{ range $i, $x := $p.partners }}
+      <span class="pt-orbit__node pt-orbit__node--{{ $i }}"><i>{{ $x.short }}</i>{{ $x.name }}</span>
+      {{ end }}
+    </div>
+  </div>
+</header>
+
+{{ with $p.timeline }}
+<section class="pt2-time" aria-labelledby="pt-time-title" data-pt-time>
+  <div class="pg2-wrap">
+    <div class="pt2-time__head">
+      <div>
+        <div class="eyebrow dark">Year by year</div>
+        <h2 id="pt-time-title">Support that <em>reached students.</em></h2>
+      </div>
+      <p>From a learning platform in 2021 to laptops in 2026, each partner removed a different barrier between Afghan learners and a future in tech.</p>
+    </div>
+    <div class="pt2-track">
+      <span class="pt2-track__line" aria-hidden="true"><span></span></span>
+      <ol class="pt2-years">
+        {{ range $i, $y := . }}
+        <li class="pt2-year" style="--d: {{ $i }}">
+          <span class="pt2-year__dot" aria-hidden="true"></span>
+          <span class="pt2-year__num">{{ $y.year }}</span>
+          <span class="pt2-year__theme">{{ $y.theme }}</span>
+          <ul class="pt2-items">
+            {{ range $y.items }}
+            <li class="pt2-item">
+              <span class="pt2-item__mono pt2-mono--{{ lower .short }}" title="{{ .partner }}">{{ .short }}</span>
+              <div>
+                <strong>{{ .figure }}</strong>
+                <span>{{ .text }}</span>
+                <small>{{ .partner }}</small>
+              </div>
+              <span class="pt2-item__icon" aria-hidden="true">{{ partial "gi-icon.html" .icon }}</span>
+            </li>
+            {{ end }}
+          </ul>
+        </li>
+        {{ end }}
+      </ol>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var s = document.querySelector("[data-pt-time]");
+  if (!s) return;
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { s.classList.add("is-in"); return; }
+  var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { s.classList.add("is-in"); io.disconnect(); } }, { threshold: 0.25 });
+  io.observe(s);
+})();
+</script>
+{{ end }}
+
+<section class="pt-list" id="partners" aria-labelledby="pt-list-title">
+  <div class="pg2-wrap">
+    <div class="section-header">
+      <div class="eyebrow alt">Our partners</div>
+      <h2 id="pt-list-title">The people behind <em>every seat.</em></h2>
+    </div>
+    {{ range $p.partners }}{{ if .featured }}
+    <article class="pt-feature">
+      {{ if .photo }}<div class="pt-feature__photo"><img src="{{ .photo | relURL }}" alt="{{ .photo_alt }}" loading="lazy" decoding="async"></div>{{ end }}
+      <div class="pt-feature__body">
+        <span class="pt-badge">{{ .since }}</span>
+        <h3><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }} <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+        <p>{{ .text | markdownify }}</p>
+        {{ with .stats }}<ul class="pt-stats">{{ range . }}<li><strong>{{ .value }}</strong><span>{{ .label }}</span></li>{{ end }}</ul>{{ end }}
+      </div>
+    </article>
+    {{ end }}{{ end }}
+    <ul class="pt-grid">
+      {{ range $i, $x := $p.partners }}{{ if not $x.featured }}
+      <li class="pt-card pt-card--c{{ mod $i 4 }}">
+        <div class="pt-card__top">
+          <span class="pt-card__mono" aria-hidden="true">{{ $x.short }}</span>
+          <span class="pt-card__since">{{ $x.since }}</span>
+        </div>
+        <h3>{{ $x.name }}</h3>
+        <p>{{ $x.text | markdownify }}</p>
+        {{ with $x.tags }}<div class="pt-card__tags">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
+        <a class="pt-card__link" href="{{ $x.url }}" target="_blank" rel="noopener noreferrer">Visit {{ $x.name }} <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+      </li>
+      {{ end }}{{ end }}
+    </ul>
+    {{ with $p.note }}<p class="pt-note">{{ . }}</p>{{ end }}
+  </div>
+</section>
+
+
+{{- $grads := slice -}}
+{{- range site.Data.demo_day_students -}}
+  {{- $img := .image | default "" -}}
+  {{- $thumb := printf "/images/students-photo/thumbs/%s.jpg" (path.BaseName $img) -}}
+  {{- if and $img (not (strings.Contains $img "placeholder")) (fileExists (printf "static%s" $thumb)) -}}
+    {{- $t := index (split (replace .project_title "-" " ") "–") 0 | strings.TrimSpace -}}
+    {{- $grads = $grads | append (dict "name" .name "img" $thumb "project" (index (split $t "(") 0 | strings.TrimSpace)) -}}
+  {{- end -}}
+{{- end -}}
+{{ with $grads }}
+<section class="pt-faces" aria-labelledby="pt-faces-title">
+  <div class="pg2-wrap">
+    <div class="pt-faces__head">
+      <div>
+        <div class="eyebrow alt">What support makes possible</div>
+        <h2 id="pt-faces-title">Every seat <em>has a name.</em></h2>
+      </div>
+      <p>Scholarships, laptops, and internet are what turn an admitted applicant into a graduate with an app of her own. These are graduates of the 2026 Web &amp; AI Bootcamp.</p>
+    </div>
+  </div>
+  <div class="pt-faces__rail" aria-hidden="true">
+    <div class="pt-faces__track">
+      {{ range seq 2 }}{{ range $grads }}
+      <figure class="pt-face"><img src="{{ .img | relURL }}" alt="" loading="lazy" decoding="async" width="300" height="300"><figcaption><strong>{{ .name }}</strong>{{ .project }}</figcaption></figure>
+      {{ end }}{{ end }}
+    </div>
+  </div>
+  <div class="pg2-wrap pt-faces__cta"><a class="sx2-row__more" href="{{ "/projects/" | relURL }}">See what they built <span aria-hidden="true">→</span></a></div>
+</section>
+{{ end }}
+
+{{- $pp := site.GetPage "/get-involved/partner" -}}
+{{- $dp := site.GetPage "/get-involved/donate" -}}
+<section class="pt-why" aria-labelledby="pt-why-title">
+  <div class="pg2-wrap">
+    <div class="pt-why__grid">
+      <div class="pt-why__left">
+        <div class="eyebrow dark">For new partners</div>
+        <h2 id="pt-why-title">Why organizations <em>partner with us.</em></h2>
+        {{ with $pp }}{{ with .Params.why.items }}
+        <ul class="pt-why__list">
+          {{ range . }}<li><span class="gi-icon" aria-hidden="true">{{ partial "gi-icon.html" .icon }}</span><div><h3>{{ .title }}</h3><p>{{ .text }}</p></div></li>{{ end }}
+        </ul>
+        {{ end }}{{ end }}
+      </div>
+      <div class="pt-why__right">
+        <div class="pt-tiers">
+          <span class="pt-tiers__label">Where support goes</span>
+          {{ with $dp }}{{ range .Params.gifts.items }}{{ if not (in (slice "$100") .amount) }}
+          <div class="pt-tier{{ if .featured }} is-featured{{ end }}">
+            <strong>{{ .amount }}</strong>
+            <span>{{ .text }}</span>
+            {{ with .badge }}<em>{{ . }}</em>{{ end }}
+          </div>
+          {{ end }}{{ end }}{{ end }}
+          <a class="ct2-btn ct2-btn--main pt-tiers__btn" href="{{ "/get-involved/partner/" | relURL }}#ways">See ways to partner <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gi-closing">
+  <div class="gi-closing__inner">
+    <h2>Open the next door <em>with us.</em></h2>
+    <p class="lead">Fund scholarships, laptops, or internet, share your team’s expertise, or help graduates into work. Partner with CodeWeekend to support a future cohort.</p>
+    <div class="gi-closing__ctas">
+      <a class="btn gi-btn" href="{{ "/get-involved/partner/" | relURL }}">Partner with CodeWeekend</a>
+      <a class="btn gi-btn--outline" href="{{ "/get-involved/donate/" | relURL }}">Give as an individual</a>
+    </div>
+  </div>
+</section>
+{{ end }}

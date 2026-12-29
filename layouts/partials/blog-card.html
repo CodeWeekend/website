@@ -1,7 +1,7 @@
 <a href="{{ .RelPermalink }}" class="blog-card">
   <div class="blog-card__thumb{{ if not .Params.image }} {{ .Params.thumb_style | default "default" }}{{ end }}">
     {{ with .Params.image }}
-      <img src="{{ . | relURL }}" alt="" loading="lazy" decoding="async">
+      <img src="{{ . | relURL }}" alt="{{ $.Params.image_alt }}" loading="lazy" decoding="async">
     {{ else }}
       // {{ .Params.category | default "Post" }}
     {{ end }}

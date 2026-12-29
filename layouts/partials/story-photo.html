@@ -1,0 +1,8 @@
+{{- /* Returns a real photo path for a story's student if one exists in the alumni data, otherwise "" */ -}}
+{{- $name := .Params.student_name -}}
+{{- $photo := "" -}}
+{{- with .Params.photo }}{{ if fileExists (printf "static%s" .) }}{{ $photo = . }}{{ end }}{{ end -}}
+{{- if not $photo }}{{ range site.Data.alumni -}}
+  {{- if and (eq .name $name) .image (not (strings.Contains .image "placeholder")) (fileExists (printf "static%s" .image)) -}}{{- $photo = .image -}}{{- end -}}
+{{- end }}{{ end -}}
+{{- return $photo -}}

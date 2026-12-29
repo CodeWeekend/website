@@ -21,3 +21,6 @@ npm-debug.log*
 .env.local
 .venv-pptx/
 static/demo-day/_recap-thumbs/
+
+# Local-only files kept out of the repository
+_local-archive/

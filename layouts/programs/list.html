@@ -43,7 +43,7 @@
     </div>
     <ol class="pg-glance__list">
       {{ range .items }}
-      <li><strong>{{ .value }}</strong><span>{{ .label }}</span></li>
+      <li><strong{{ if not (findRE `^[0-9$]` .value) }} class="is-word"{{ end }}>{{ .value }}</strong><span>{{ .label }}</span></li>
       {{ end }}
     </ol>
   </div>
@@ -173,7 +173,7 @@
     <ul class="pg-apps">
       {{ range .apps }}
       <li class="pg-app">
-        <img src="{{ .image | relURL }}" alt="" width="800" height="800" loading="lazy" decoding="async">
+        <img src="{{ .image | relURL }}" alt="{{ .alt }}" width="800" height="800" loading="lazy" decoding="async">
         {{ with .cohort }}<span class="pg-app__cohort">{{ . }}</span>{{ end }}
         <div class="pg-app__body">
           <h3>{{ .name }}</h3>

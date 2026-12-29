@@ -1,0 +1,121 @@
+{{ define "main" }}
+{{- $p := .Params -}}
+<section class="ct2" aria-labelledby="ct2-title">
+  <span class="ct2__glow" aria-hidden="true"></span>
+  <span class="ct2__grid" aria-hidden="true"></span>
+  <div class="ct2__inner">
+    <div class="crumb ct2__crumb"><a href="{{ "/" | relURL }}">Home</a> &middot; {{ .Title }}</div>
+    {{ with $p.hero }}
+    <div class="ct2__head">
+      <div class="eyebrow alt">{{ .eyebrow }}</div>
+      <h1 id="ct2-title">{{ .title | safeHTML }}</h1>
+      <p class="ct2__lead">{{ .text }}</p>
+    </div>
+    {{ end }}
+
+    {{ with $p.routes }}
+    <div class="ct2-router" id="help">
+      <p class="ct2-router__ask" id="ct2-ask">{{ .title }}</p>
+      <div class="ct2-router__chips" role="tablist" aria-labelledby="ct2-ask">
+        {{ range $i, $r := .items }}
+        <button type="button" role="tab" class="ct2-chip" id="ct2-tab-{{ $i }}" aria-controls="ct2-panel-{{ $i }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>
+          <span class="ct2-chip__icon" aria-hidden="true">{{ partial "gi-icon.html" $r.icon }}</span>{{ $r.chip }}
+        </button>
+        {{ end }}
+      </div>
+      <div class="ct2-router__stage">
+        {{ range $i, $r := .items }}
+        <div class="ct2-panel" role="tabpanel" id="ct2-panel-{{ $i }}" aria-labelledby="ct2-tab-{{ $i }}"{{ if ne $i 0 }} hidden{{ end }}>
+          <div class="ct2-panel__text">
+            <span class="ct2-panel__kicker">{{ $r.title }}</span>
+            <p>{{ $r.text }}</p>
+            {{ if and $r.link $r.email }}<a class="ct2-panel__link" href="{{ $r.link | relURL }}">{{ $r.link_text }} <span aria-hidden="true">→</span></a>{{ end }}
+          </div>
+          <div class="ct2-panel__action">
+            {{ with $r.email }}
+            <span class="ct2-panel__label">Write to</span>
+            <a class="ct2-panel__email" href="mailto:{{ . }}">{{ replace . "@" "@<wbr>" | safeHTML }}</a>
+            <div class="ct2-panel__btns">
+              <a class="ct2-btn ct2-btn--main" href="mailto:{{ . }}">Send an email <span aria-hidden="true">→</span></a>
+              <button type="button" class="ct2-btn ct-copy" data-copy="{{ . }}">Copy</button>
+            </div>
+            {{ else }}
+            <span class="ct2-panel__label">The fastest way in</span>
+            <span class="ct2-panel__email">A short form</span>
+            <div class="ct2-panel__btns">
+              <a class="ct2-btn ct2-btn--main" href="{{ $r.link | relURL }}">{{ $r.link_text }} <span aria-hidden="true">→</span></a>
+            </div>
+            {{ end }}
+          </div>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+  </div>
+</section>
+
+<section class="ct2-online" aria-labelledby="ct2-online-title">
+  <div class="ct2__inner">
+    <div class="ct2-online__head">
+      <div class="eyebrow">Stay close</div>
+      <h2 id="ct2-online-title">{{ $p.online.title }}</h2>
+    </div>
+    <ul class="ct2-socials">
+      {{ range $k := slice "linkedin" "instagram" "facebook" "x" }}
+      {{ with index site.Params.social $k }}
+      {{ $label := index (dict "instagram" "Instagram" "facebook" "Facebook" "x" "X" "linkedin" "LinkedIn") $k }}
+      <li class="ct2-social ct2-social--{{ $k }}">
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer">
+          <span class="ct2-social__icon">{{ partial "social-icon.html" $k }}</span>
+          <strong>{{ $label }}</strong>
+          <span>{{ replaceRE `^https?://(www\.)?` "" . }}</span>
+          <span class="ct2-social__arrow" aria-hidden="true">↗</span>
+          <span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </li>
+      {{ end }}
+      {{ end }}
+    </ul>
+    {{ with $p.mailing }}
+    <div class="ct2-mail">
+      <span class="ct2-mail__pin" aria-hidden="true">🍁</span>
+      <div><strong>{{ .title }}</strong><p>{{ .text }}</p></div>
+    </div>
+    {{ end }}
+  </div>
+</section>
+
+<script>
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll(".ct2-chip"));
+  function show(t, focus) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(x.getAttribute("aria-controls"));
+      if (on) { panel.hidden = false; panel.classList.remove("is-in"); void panel.offsetWidth; panel.classList.add("is-in"); } else { panel.hidden = true; }
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(t); });
+    t.addEventListener("keydown", function (e) {
+      var k = e.key, n = null;
+      if (k === "ArrowRight" || k === "ArrowDown") n = tabs[(i + 1) % tabs.length];
+      if (k === "ArrowLeft" || k === "ArrowUp") n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (k === "Home") n = tabs[0]; if (k === "End") n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); show(n, true); }
+    });
+  });
+  document.querySelectorAll(".ct-copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = b.getAttribute("data-copy"), old = b.textContent;
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+        b.textContent = "Copied ✓"; setTimeout(function () { b.textContent = old; }, 1800);
+      }).catch(function () { window.location.href = "mailto:" + t; });
+    });
+  });
+})();
+</script>
+{{ end }}

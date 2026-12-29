@@ -1,26 +1,94 @@
 ---
 title: "Partners and Supporters"
 description: "Organizations that have funded scholarships, expanded access to learning, or supported CodeWeekend's community."
+layout: partners
+
+partners:
+  - name: "Linda Norgrove Foundation"
+    short: "LNF"
+    url: "https://lindanorgrovefoundation.org"
+    since: "Core funding partner since 2025"
+    featured: true
+    photo: "/images/news/lnf-partnership.jpg"
+    photo_alt: "CodeWeekend and the Linda Norgrove Foundation partnership"
+    text: "The Linda Norgrove Foundation has been CodeWeekend's core funding partner since 2025. For the 2025 Web & AI Development Bootcamp, it funded **30 full scholarships** and **24 internet packages** for women and girls in Afghanistan. In 2026, it again funded **30 full scholarships** and covered internet access and the wider costs of running the bootcamp."
+    stats:
+      - value: "30 + 30"
+        label: "full scholarships, 2025 and 2026"
+      - value: "24"
+        label: "internet packages, 2025"
+  - name: "GiveInternet"
+    short: "GI"
+    url: "https://giveinternet.org"
+    since: "2026"
+    text: "In 2026, GiveInternet provided **laptops to 10 students** and **three months of internet support to more than 30 students** in the Web & AI Development Bootcamp."
+    tags: ["Laptops", "Internet"]
+  - name: "Hackajob"
+    short: "HJ"
+    url: "https://hackajob.com"
+    since: "2022"
+    text: "In 2022, Hackajob funded scholarships for **20 women** in the coding bootcamp. Its team also organized fundraising in support of developer education in Afghanistan."
+    tags: ["Scholarships", "Fundraising"]
+  - name: "Scrimba"
+    short: "S"
+    url: "https://scrimba.com"
+    since: "2021–2022"
+    text: "Scrimba supported remote learning in 2021 and provided **one year of premium course access to 100 learners** in 2022."
+    tags: ["Learning platform"]
+  - name: "RapidIteration"
+    short: "RI"
+    url: "https://rapiditeration.com"
+    since: "Ongoing"
+    text: "RapidIteration has supported CodeWeekend's community, technology work, and earlier website delivery."
+    tags: ["Technology", "Community"]
+
+timeline:
+  - year: "2021"
+    theme: "Learning goes remote"
+    items:
+      - partner: "Scrimba"
+        short: "S"
+        icon: "book-open"
+        figure: "Remote learning"
+        text: "supported for the bootcamp"
+  - year: "2022"
+    theme: "Scholarships for women"
+    items:
+      - partner: "Hackajob"
+        short: "HJ"
+        icon: "cap"
+        figure: "20 women"
+        text: "received scholarships"
+      - partner: "Scrimba"
+        short: "S"
+        icon: "book-open"
+        figure: "100 learners"
+        text: "got a year of premium courses"
+  - year: "2025"
+    theme: "A core funding partner"
+    items:
+      - partner: "Linda Norgrove Foundation"
+        short: "LNF"
+        icon: "cap"
+        figure: "30"
+        text: "full scholarships"
+      - partner: "Linda Norgrove Foundation"
+        short: "LNF"
+        icon: "wifi"
+        figure: "24"
+        text: "internet packages"
+  - year: "2026"
+    theme: "Devices and connection"
+    items:
+      - partner: "Linda Norgrove Foundation"
+        short: "LNF"
+        icon: "cap"
+        figure: "30 more"
+        text: "scholarships, plus internet and running costs"
+      - partner: "GiveInternet"
+        short: "GI"
+        icon: "laptop"
+        figure: "10 laptops"
+        text: "and internet for 30+ students"
+note: "Each description covers specific years and activities and does not imply a current funding agreement."
 ---
-
-## Linda Norgrove Foundation
-
-The [Linda Norgrove Foundation](https://lindanorgrovefoundation.org) has been CodeWeekend's core funding partner since 2025. For the 2025 Web & AI Development Bootcamp, it funded **30 full scholarships** and **24 internet packages** for women and girls in Afghanistan. In 2026, it again funded **30 full scholarships** and covered internet access and the wider costs of running the bootcamp.
-
-## GiveInternet
-
-In 2026, GiveInternet provided **laptops to 10 students** and **three months of internet support to more than 30 students** in the Web & AI Development Bootcamp.
-
-## Hackajob
-
-In 2022, [Hackajob](https://hackajob.com) funded scholarships for **20 women** in the coding bootcamp. Its team also organized fundraising in support of developer education in Afghanistan.
-
-## Scrimba
-
-[Scrimba](https://scrimba.com) supported remote learning in 2021 and provided **one year of premium course access to 100 learners** in 2022.
-
-## RapidIteration
-
-[RapidIteration](https://rapiditeration.com) has supported CodeWeekend's community, technology work, and earlier website delivery.
-
-Each description covers specific years and activities and does not imply a current funding agreement. [Partner with CodeWeekend](/get-involved/partner/) to support a future cohort.

@@ -1,0 +1,85 @@
+{{ define "main" }}
+{{- $p := .Params -}}
+{{- $year := .Date.Format "2006" -}}
+{{- $max := 1 -}}{{ range $p.measures }}{{ if gt .num $max }}{{ $max = .num }}{{ end }}{{ end -}}
+{{- $reports := where site.RegularPages "Section" "impact" -}}
+<header class="gi-hero ir-hero">
+  <div class="gi-hero__inner">
+    <div class="gi-hero__text">
+      <div class="crumb"><a href="{{ "/" | relURL }}">Home</a> &middot; <a href="{{ "/impact/" | relURL }}">Impact</a> &middot; {{ .Title }}</div>
+      <div class="pg2-chips"><span class="pg2-chip pg2-chip--main">Cohort report</span><span class="pg2-chip">Web &amp; AI Development</span></div>
+      <h1>The {{ $year }} cohort, <em>in numbers.</em></h1>
+      <p class="lead">{{ .Description }}</p>
+      <nav class="ir-switch" aria-label="Cohort reports">
+        {{ range sort $reports "Date" }}
+        <a href="{{ .RelPermalink }}"{{ if eq .Permalink $.Permalink }} aria-current="page"{{ end }}>{{ .Date.Format "2006" }}</a>
+        {{ end }}
+        <a href="{{ "/impact/" | relURL }}">All impact</a>
+      </nav>
+    </div>
+    {{ with $p.highlights }}
+    <div class="ir-wall" aria-label="Highlights of the {{ $year }} cohort">
+      {{- $n := len . -}}{{- $wide := modBool (add $n 1) 2 | not -}}
+      {{ range $i, $h := . }}
+      <div class="ir-tile{{ if $h.featured }} ir-tile--feature{{ end }}{{ if and $wide (eq $i (sub $n 1)) }} ir-tile--wide{{ end }} ir-tile--c{{ mod $i 4 }}" style="--i: {{ $i }}">
+        <span class="ir-tile__icon" aria-hidden="true">{{ partial "gi-icon.html" $h.icon }}</span>
+        <strong data-ir-count="{{ $h.value }}">{{ $h.value }}</strong>
+        <span>{{ $h.label }}</span>
+      </div>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</header>
+
+<div class="st-body ir-body">
+  <article class="st-prose">
+    {{ .Content }}
+  </article>
+  <aside class="st-aside" aria-label="Report at a glance">
+    <div class="st-aside__card">
+      <span class="st-aside__label">At a glance</span>
+      <dl>
+        <div><dt>Cohort</dt><dd>Web &amp; AI Development {{ $year }}</dd></div>
+        <div><dt>Format</dt><dd>12 weeks · fully live</dd></div>
+        <div><dt>For</dt><dd>Women and girls in Afghanistan</dd></div>
+        {{ with $p.highlights }}{{ range first 3 . }}<div><dt>{{ .label | humanize }}</dt><dd>{{ .value }}</dd></div>{{ end }}{{ end }}
+      </dl>
+      <div class="st-aside__links">
+        <a class="ct2-btn ct2-btn--main" href="{{ "/get-involved/donate/" | relURL }}">Fund the next cohort <span aria-hidden="true">→</span></a>
+        <a class="ct2-btn" href="{{ "/projects/" | relURL }}">See student projects</a>
+        <a class="st-aside__more" href="{{ "/impact/" | relURL }}">Back to Impact →</a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section class="gi-closing">
+  <div class="gi-closing__inner">
+    <h2>Help write <em>the next report.</em></h2>
+    <p class="lead">Every scholarship, laptop, and internet package shows up in these numbers. Support the next cohort.</p>
+    <div class="gi-closing__ctas">
+      <a class="btn gi-btn" href="{{ "/get-involved/donate/" | relURL }}">Donate</a>
+      <a class="btn gi-btn--outline" href="{{ "/get-involved/partner/" | relURL }}">Partner with us</a>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var w = document.querySelector(".ir-wall"); if (!w) return;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function run() {
+    w.classList.add("is-in");
+    if (reduce) return;
+    w.querySelectorAll("[data-ir-count]").forEach(function (el) {
+      var raw = el.getAttribute("data-ir-count"), m = raw.match(/^(\d+)(.*)$/); if (!m) return;
+      var end = +m[1], suf = m[2], t0 = null;
+      function step(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 1400); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  }
+  if (!("IntersectionObserver" in window)) return run();
+  var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { run(); io.disconnect(); } }, { threshold: .3 }); io.observe(w);
+})();
+</script>
+{{ end }}

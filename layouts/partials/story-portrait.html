@@ -1,0 +1,7 @@
+{{- $photo := partial "story-photo.html" . -}}
+{{- $parts := split .Params.student_name " " -}}
+{{- $ini := "" -}}{{ range first 2 $parts }}{{ $ini = printf "%s%s" $ini (substr . 0 1) }}{{ end -}}
+<span class="sx-portrait{{ if not $photo }} sx-portrait--initials{{ end }}">
+  {{- if $photo -}}<img src="{{ $photo | relURL }}" alt="Portrait of {{ .Params.student_name }}" loading="lazy" decoding="async">
+  {{- else -}}<span aria-hidden="true">{{ $ini }}</span>{{ end -}}
+</span>

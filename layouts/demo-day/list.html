@@ -1,15 +1,20 @@
 {{ define "main" }}
+{{- $held := eq .Params.event_status "Held" -}}
 <div class="demo-day">
   <nav class="event-nav" aria-label="Demo Day">
     <div class="event-nav__inner">
       <a class="event-nav__name" href="#top">2026 Demo Day</a>
       <div class="event-nav__links">
-        <a href="#experience">What to expect</a>
+        <a href="#experience">{{ if $held }}The evening{{ else }}What to expect{{ end }}</a>
         <a href="#graduates">Graduates</a>
         <a href="#about">About us</a>
         <a href="#questions">Questions</a>
       </div>
+      {{ if $held }}
+      <a class="event-nav__rsvp" href="{{ "/news/bootcamp-2026-from-first-build-to-demo-day/" | relURL }}#demo-day">Read the story</a>
+      {{ else }}
       <a class="event-nav__rsvp" href="{{ .Params.rsvp_url }}" target="_blank" rel="noopener noreferrer">RSVP</a>
+      {{ end }}
     </div>
   </nav>
 
@@ -18,11 +23,20 @@
       <div class="event-hero__copy event-reveal">
         <p class="event-kicker">Web & AI Development Bootcamp</p>
         <h1 id="event-title">CodeWeekend <span>2026 Demo Day</span></h1>
+        {{ if $held }}
+        <p class="event-hero__lead">On {{ .Params.event_date }}, 20 graduates of our 2026 Web &amp; AI Development Bootcamp presented the apps they built, live online, to students, mentors, partners, alumni, and the CodeWeekend community.</p>
+        {{ else }}
         <p class="event-hero__lead">Meet the graduates turning months of learning into working products. Join us for an online celebration of talent, persistence, and what becomes possible when opportunity meets code.</p>
+        {{ end }}
 
         <div class="event-hero__actions">
+          {{ if $held }}
+          <a class="event-button event-button--primary" href="#graduates">Meet the graduates</a>
+          <a class="event-button event-button--quiet" href="{{ "/news/bootcamp-2026-from-first-build-to-demo-day/" | relURL }}#demo-day">Read the full story</a>
+          {{ else }}
           <a class="event-button event-button--primary" href="{{ .Params.rsvp_url }}" target="_blank" rel="noopener noreferrer">Reserve your place</a>
           <a class="event-button event-button--quiet" href="#experience">Explore the programme</a>
+          {{ end }}
         </div>
 
         <dl class="event-facts" aria-label="Event details">
@@ -32,7 +46,7 @@
               {{ if eq .Params.event_status "Date to be announced" }}
                 {{ .Params.event_status }}
               {{ else }}
-                {{ .Params.event_date }}
+                {{ if $held }}Held {{ end }}{{ .Params.event_date }}
                 <span class="event-facts__note">{{ .Params.event_time }} Kabul Time</span>
               {{ end }}
             </dd>
@@ -42,8 +56,13 @@
             <dd>{{ .Params.event_location }}</dd>
           </div>
           <div>
+            {{ if $held }}
+            <dt>Presented</dt>
+            <dd>20 of 25 graduates</dd>
+            {{ else }}
             <dt>Admission</dt>
             <dd>Free with RSVP</dd>
+            {{ end }}
           </div>
         </dl>
       </div>
@@ -59,7 +78,7 @@
         </figure>
         <div class="event-hero__count" aria-hidden="true">
           <strong>{{ len site.Data.demo_day_students }}</strong>
-          <span>graduates<br />one stage</span>
+          <span>{{ if $held }}graduates<br />class of 2026{{ else }}graduates<br />one stage{{ end }}</span>
         </div>
         <div class="event-hero__code" aria-hidden="true">
           <span>const future =</span>
@@ -93,7 +112,7 @@
 
     <div class="event-section event-numbers" aria-label="CodeWeekend at a glance">
       <div><strong>2014</strong><span>Founded in Kabul</span></div>
-      <div><strong>100+</strong><span>Community events</span></div>
+      <div><strong>Together</strong><span>Community events run by volunteers since 2014</span></div>
       <div><strong>476</strong><span>Bootcamp applicants</span></div>
       <div><strong>$0</strong><span>Student tuition</span></div>
     </div>
@@ -103,10 +122,17 @@
     <div class="event-section">
       <header class="event-section__header">
         <div>
+          {{ if $held }}
+          <p class="event-kicker event-kicker--light">The evening</p>
+          <h2 id="programme-title">Twenty demos. <em>One community.</em></h2>
+        </div>
+        <p>It wasn’t a slide-deck graduation. Graduates showed their apps live and explained, in their own words, what they built, why it mattered, how it worked, and what had been hard along the way.</p>
+          {{ else }}
           <p class="event-kicker event-kicker--light">The programme</p>
           <h2 id="programme-title">Come curious. Leave <em>connected.</em></h2>
         </div>
         <p>This is not a slide-deck graduation. It is a live look at what 20+ emerging developers can imagine, build, and explain in their own words — with the full cohort introduced below.</p>
+          {{ end }}
       </header>
 
       <ol class="event-agenda">
@@ -114,15 +140,21 @@
           <span class="event-agenda__num">01</span>
           <div>
             <h3>Live project demos</h3>
+            {{ if $held }}
+            <p>Twenty graduates presented their strongest Web and AI projects, followed by questions from the audience.</p>
+          </div>
+          <span class="event-agenda__meta">20 presentations</span>
+            {{ else }}
             <p>More than twenty graduates present their strongest Web and AI projects, followed by questions from the audience and judges.</p>
           </div>
           <span class="event-agenda__meta">20+ presentations</span>
+            {{ end }}
         </li>
         <li class="event-agenda__choice">
           <span class="event-agenda__num">02</span>
           <div class="event-agenda__choice-copy">
             <h3>Audience Choice</h3>
-            <p>Guests vote live across five awards — from the strongest overall project to innovation, technical craft, design, and real-world impact.</p>
+            <p>{{ if $held }}Guests voted live across five awards{{ else }}Guests vote live across five awards{{ end }} — from the strongest overall project to innovation, technical craft, design, and real-world impact.</p>
           </div>
           <span class="event-agenda__meta">Five awards</span>
           <ol class="event-award-grid">
@@ -157,7 +189,7 @@
           <span class="event-agenda__num">03</span>
           <div>
             <h3>Awards & recognition</h3>
-            <p>We celebrate standout work across Audience Choice and the growth, craft, and courage behind every Capstone.</p>
+            <p>{{ if $held }}We celebrated{{ else }}We celebrate{{ end }} standout work across Audience Choice and the growth, craft, and courage behind every Capstone.</p>
           </div>
           <span class="event-agenda__meta">Community applause</span>
         </li>
@@ -165,13 +197,37 @@
           <span class="event-agenda__num">04</span>
           <div>
             <h3>Open networking</h3>
-            <p>Meet graduates, employers, mentors, partners, and friends of CodeWeekend in focused online breakout rooms.</p>
+            <p>{{ if $held }}Graduates met employers, mentors, partners, and friends of CodeWeekend in focused online breakout rooms.{{ else }}Meet graduates, employers, mentors, partners, and friends of CodeWeekend in focused online breakout rooms.{{ end }}</p>
           </div>
           <span class="event-agenda__meta">Real conversations</span>
         </li>
       </ol>
     </div>
   </section>
+
+  {{ if $held }}
+  <section class="event-highlights" aria-labelledby="highlights-title">
+    <div class="event-section">
+      <header class="event-section__header event-section__header--ink">
+        <div>
+          <p class="event-kicker">From the evening</p>
+          <h2 id="highlights-title">Demo Day <em>highlights.</em></h2>
+        </div>
+        <p>A few months earlier, some of these students were still assembling their first pages.</p>
+      </header>
+      <div class="event-highlights__grid">
+        <figure>
+          <img src="{{ "/images/news/bootcamp-2026-demo-2.jpg" | relURL }}" alt="Demo Day Highlights collage: four live screen-shares from the online Demo Day showing student apps MorningFocus, PostPlanner AI, Launchpad, and HireFlow, with presenters and attendees in video tiles" width="1080" height="1080" loading="lazy" decoding="async">
+          <figcaption>Live demos from the evening — MorningFocus, PostPlanner AI, Launchpad, and HireFlow</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ "/images/news/bootcamp-2026-maryam-hamrah.jpg" | relURL }}" alt="Maryam Hamrah presenting Launchpad during CodeWeekend Demo Day 2026, with attendees reacting in the video call" width="1279" height="558" loading="lazy" decoding="async">
+          <figcaption>Maryam Hamrah presenting Launchpad</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  {{ end }}
 
   <section class="event-graduates" id="graduates" aria-labelledby="graduates-title">
     <div class="event-section">
@@ -367,10 +423,17 @@
     <div class="event-section">
       <header class="event-section__header event-section__header--ink">
         <div>
+          {{ if $held }}
+          <p class="event-kicker">After Demo Day</p>
+          <h2 id="audience-title">Help turn graduation <em>into momentum.</em></h2>
+        </div>
+        <p>Demo Day is over, but the graduates’ next steps are just beginning. There is a place for you in them.</p>
+          {{ else }}
           <p class="event-kicker">Who should join</p>
           <h2 id="audience-title">There is a seat here <em>for you.</em></h2>
         </div>
         <p>Demo Day is open to anyone who wants to see emerging Afghan tech talent and help turn graduation into momentum.</p>
+          {{ end }}
       </header>
 
       <div class="event-audience__grid">
@@ -407,10 +470,28 @@
     <div class="event-section event-faq__grid">
       <div>
         <p class="event-kicker">Good to know</p>
-        <h2 id="questions-title">A few details before you join.</h2>
+        <h2 id="questions-title">{{ if $held }}About Demo Day 2026.{{ else }}A few details before you join.{{ end }}</h2>
         <p class="event-faq__contact">Still curious? Write to <a href="mailto:hello@codeweekend.net">hello@codeweekend.net</a>.</p>
       </div>
       <div class="event-faq__items">
+        {{ if $held }}
+        <details open>
+          <summary>When was Demo Day?</summary>
+          <p>Demo Day was held online on {{ .Params.event_date }}, from {{ .Params.event_time }} {{ .Params.event_timezone }}.</p>
+        </details>
+        <details>
+          <summary>Who presented?</summary>
+          <p>25 women and girls graduated from the 2026 Web &amp; AI Development Bootcamp, and 20 of them presented their apps live. The cohort began with 50 learners admitted from 476 applicants.</p>
+        </details>
+        <details>
+          <summary>Can I hire or work with a graduate?</summary>
+          <p>Yes. Open any graduate’s profile above, or see <a href="{{ "/get-involved/hire/" | relURL }}">how to hire a graduate</a>.</p>
+        </details>
+        <details>
+          <summary>When is the next Demo Day?</summary>
+          <p>Each Demo Day closes a Bootcamp cohort. Applications for the next cohort aren’t open yet, but you can <a href="{{ "/get-involved/apply/" | relURL }}">register your interest</a>.</p>
+        </details>
+        {{ else }}
         <details open>
           <summary>When is Demo Day?</summary>
           <p>{{ .Params.event_date }}, from {{ .Params.event_time }} {{ .Params.event_timezone }}. To see the event time in your own timezone, visit <a href="{{ .Params.event_timezone_url }}" target="_blank" rel="noopener noreferrer">inyourowntime.zone</a>. RSVP now and we will email your private joining link.</p>
@@ -435,17 +516,26 @@
           <summary>What if I have an access need?</summary>
           <p>Tell us in the RSVP form. We will share available captioning and access arrangements with confirmed guests before the event.</p>
         </details>
+        {{ end }}
       </div>
     </div>
   </section>
 
   <section class="event-rsvp" aria-labelledby="rsvp-title">
     <div class="event-rsvp__inner">
+      {{ if $held }}
+      <p class="event-kicker event-kicker--light">What comes next</p>
+      <h2 id="rsvp-title">Help open <em>the next seat.</em></h2>
+      <p>Far more learners apply than we have seats for. Support the next cohort, or read the full story of the 2026 Bootcamp.</p>
+      <a class="event-button event-button--white" href="{{ "/get-involved/donate/" | relURL }}">Support the next cohort</a>
+      <span><a href="{{ "/news/bootcamp-2026-from-first-build-to-demo-day/" | relURL }}" style="color:inherit">Read the 2026 Bootcamp story</a></span>
+      {{ else }}
       <p class="event-kicker event-kicker--light">Registration is open</p>
       <h2 id="rsvp-title">Be there when the work <em>goes live.</em></h2>
       <p>Reserve your place for CodeWeekend 2026 Demo Day on {{ .Params.event_date }}. We will email the private event link and any final details after you RSVP.</p>
       <a class="event-button event-button--white" href="{{ .Params.rsvp_url }}" target="_blank" rel="noopener noreferrer">RSVP on Airtable</a>
       <span>Free online event · Confirmation by email</span>
+      {{ end }}
     </div>
   </section>
 </div>

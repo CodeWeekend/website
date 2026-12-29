@@ -17,7 +17,7 @@
     <a href="{{ .RelPermalink }}" class="news-feature">
       <div class="news-feature__media">
         {{ with .Params.image }}
-          <img src="{{ . | relURL }}" alt="" loading="eager" decoding="async">
+          <img src="{{ . | relURL }}" alt="{{ $featured.Params.image_alt }}" loading="eager" decoding="async">
         {{ else }}
           <div class="news-feature__fallback">{{ .Params.category | default "News" }}</div>
         {{ end }}

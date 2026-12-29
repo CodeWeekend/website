@@ -4,6 +4,7 @@ title = "CodeWeekend"
 defaultContentLanguage = "en"
 enableRobotsTXT = true
 enableEmoji = true
+disableKinds = ["taxonomy", "term"]
 
 [params]
   description = "An inclusive community of developers. Free, fully-live coding bootcamps for Afghan youth — with the 2026 cohort dedicated to women and girls in Afghanistan."

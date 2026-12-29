@@ -1,5 +1,9 @@
 ---
 title: "Alumni"
+styles:
+  - "css/demo-day.css"
+scripts:
+  - "js/demo-day.js"
 description: "The graduates whose work and persistence built CodeWeekend's learning community across Afghanistan."
 ---
 
